@@ -17,8 +17,8 @@ export default function Home() {
       <Hero />
       <About />
       <Education />
-      <Research />
       <Publications />
+      <Research />
       <Experience />
       <Awards />
       <Projects />

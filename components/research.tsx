@@ -3,7 +3,6 @@
 import { FadeIn, StaggerChildren, staggerItem } from "@/components/motion"
 import { motion } from "framer-motion"
 import { SectionHeading } from "@/components/section-heading"
-import { courseProjects } from "@/lib/course-projects"
 
 const researchQuestions = [
   {
@@ -28,41 +27,22 @@ const researchQuestions = [
 
 export function Research() {
   return (
-    <section id="research" className="chapter">
+    <section id="research-proposal" className="chapter">
       <div className="fieldbook-shell">
         <FadeIn>
-          <SectionHeading index="03" label="Research" title="Research papers" />
+          <SectionHeading
+            index="04"
+            label="Master’s thesis proposal"
+            title={<span className="block text-balance">AI for Safer Online Communities as User Needs Change Over Time</span>}
+          >
+            <p>My goal is to help people understand moderation decisions and avoid accidental rule violations. I’m proposing three studies of how community rules and individual preferences shape the explanations people need.</p>
+          </SectionHeading>
         </FadeIn>
-        <div className="border-b border-rule">
-          {courseProjects.map((paper) => (
-            <article key={paper.id} id={paper.id} tabIndex={-1} aria-labelledby={`${paper.id}-title`} className="scroll-mt-24 border-t border-rule py-7 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal-bright md:grid md:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] md:gap-12">
-              <div>
-                <p className="mono-label mb-3">Fall 2026 · {paper.code}</p>
-                <h3 id={`${paper.id}-title`} className="text-xl font-semibold leading-snug tracking-tight text-paper sm:text-2xl">{paper.title}</h3>
-                <p className="mt-2 text-sm text-paper-dim">Xristopher Aliferis</p>
-              </div>
-              <div className="mt-4 space-y-3 text-sm leading-7 text-paper-dim md:mt-0">
-                <p>{paper.description}</p>
-                <p>{paper.finding}</p>
-                <div className="flex flex-wrap gap-x-6 gap-y-3 pt-1">
-                  <a className="editorial-link" href={paper.links.manuscript}>Read paper</a>
-                  <a className="editorial-link" href={paper.links.github}>GitHub</a>
-                  <a className="editorial-link" href={paper.links.supplement.href}>{paper.links.supplement.label}</a>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-        <div id="research-proposal" className="mb-8 mt-16 max-w-3xl scroll-mt-24">
-          <p className="mono-label mb-3 text-signal-bright">Master’s research proposal</p>
-          <h3 className="text-2xl font-semibold leading-tight tracking-tight text-paper sm:text-3xl">AI for Safer Online Communities as User Needs Change Over Time</h3>
-          <p className="mt-4 leading-7 text-paper-dim">My goal is to help people understand moderation decisions and avoid accidental rule violations. I’m proposing three studies of how community rules and individual preferences shape the explanations people need.</p>
-        </div>
         <StaggerChildren className="grid gap-px bg-rule md:grid-cols-3" staggerDelay={0.08}>
           {researchQuestions.map((question) => (
             <motion.article key={question.code} variants={staggerItem} className="bg-graphite px-6 py-7">
               <p className="mb-4 font-mono text-[0.66rem] uppercase tracking-[0.18em] text-signal-bright">{question.code}</p>
-              <h4 className="text-xl font-semibold tracking-[-0.045em] text-paper">{question.title}</h4>
+              <h3 className="text-xl font-semibold tracking-[-0.045em] text-paper">{question.title}</h3>
               <p className="mt-4 text-sm leading-7 text-paper-dim">{question.description}</p>
               <p className="mt-3 text-sm leading-7 text-paper-dim">{question.evaluation}</p>
             </motion.article>

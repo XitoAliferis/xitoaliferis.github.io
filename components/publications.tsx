@@ -4,6 +4,7 @@ import { useState } from "react"
 import { AnimatePresence, motion } from "framer-motion"
 import { FadeIn } from "@/components/motion"
 import { SectionHeading } from "@/components/section-heading"
+import { courseProjects } from "@/lib/course-projects"
 
 const manuscripts = [
   {
@@ -50,13 +51,34 @@ export function Publications() {
 
   return (
     <section id="publications" className="chapter">
-      <div className="fieldbook-shell">
+      <div id="research" className="fieldbook-shell scroll-mt-24">
         <FadeIn>
-          <SectionHeading index="04" label="Research outputs" title="Papers and presentations" />
+          <SectionHeading index="03" label="Research outputs" title="Papers and presentations" />
         </FadeIn>
         <FadeIn delay={0.08}>
-          <h3 className="mono-label mb-4 text-signal-bright">Manuscripts and reports</h3>
+          <h3 className="mono-label mb-4 text-signal-bright">Papers and reports</h3>
           <div className="border-b border-rule">
+            {courseProjects.map((paper) => (
+              <article key={paper.id} id={paper.id} tabIndex={-1} aria-labelledby={`${paper.id}-title`} className="scroll-mt-24 border-t border-rule py-7 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal-bright sm:grid sm:grid-cols-[4rem_minmax(0,1fr)] sm:gap-x-6">
+                <p className="mb-2 whitespace-nowrap font-mono text-xs text-paper-dim sm:pt-1">Fall 2026</p>
+                <div className="lg:grid lg:grid-cols-[minmax(0,.85fr)_minmax(0,1fr)] lg:gap-10">
+                  <div>
+                    <h4 id={`${paper.id}-title`} className="font-semibold leading-snug text-paper sm:text-lg">{paper.title}</h4>
+                    <p className="mt-2 text-sm text-signal-bright">{paper.code}</p>
+                    <p className="mt-2 text-sm text-paper-dim">Xristopher Aliferis</p>
+                  </div>
+                  <div className="mt-4 space-y-3 text-sm leading-7 text-paper-dim lg:mt-0">
+                    <p>{paper.description}</p>
+                    <p>{paper.finding}</p>
+                    <div className="flex flex-wrap gap-x-6 gap-y-3 pt-1">
+                      <a className="editorial-link" href={paper.links.manuscript}>Read paper</a>
+                      <a className="editorial-link" href={paper.links.github}>GitHub</a>
+                      <a className="editorial-link" href={paper.links.supplement.href}>{paper.links.supplement.label}</a>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            ))}
             {manuscripts.map((paper, index) => {
               const open = openIndex === index
               return (

@@ -6,8 +6,8 @@ import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion"
 const navItems = [
   { label: "About", href: "#about" },
   { label: "Courses", href: "#education" },
-  { label: "Research", href: "#research" },
-  { label: "Outputs", href: "#publications" },
+  { label: "Papers", href: "#publications" },
+  { label: "Thesis", href: "#research-proposal" },
   { label: "Experience", href: "#experience" },
   { label: "Honors", href: "#awards" },
   { label: "Projects", href: "#projects" },
