@@ -5,10 +5,10 @@ import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion"
 
 const navItems = [
   { label: "About", href: "#about" },
+  { label: "Courses", href: "#education" },
   { label: "Research", href: "#research" },
-  { label: "Paper", href: "#publications" },
+  { label: "Outputs", href: "#publications" },
   { label: "Experience", href: "#experience" },
-  { label: "Education", href: "#education" },
   { label: "Honors", href: "#awards" },
   { label: "Projects", href: "#projects" },
 ]
@@ -44,7 +44,7 @@ export function Navigation() {
         <div className="fieldbook-shell flex h-[4.5rem] items-center justify-between">
           <a href="#" className="flex items-center gap-4" aria-label="Xristopher Aliferis, home">
             <span className="text-xl font-bold tracking-[-0.09em] text-paper">XA<span className="text-signal">.</span></span>
-            <span className="mono-label hidden sm:block">ML / systems / research</span>
+            <span className="mono-label hidden sm:block">AI / HCI / NLP</span>
           </a>
           <nav className="hidden items-center gap-5 lg:flex" aria-label="Sections">
             {navItems.map((item, index) => (

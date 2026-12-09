@@ -7,60 +7,66 @@ import { SectionHeading } from "@/components/section-heading"
 
 const experiences = [
   {
-    role: "NSERC Undergraduate Research Student",
-    organization: "University of Western Ontario - Dr. Roy Eagleson",
-    period: "May 2026 - Aug 2026",
-    description: "Conducting two parallel research projects at the intersection of hardware-accelerated computing and machine learning.",
+    role: "Teaching Assistant, CS 251",
+    organization: "David R. Cheriton School of Computer Science, University of Waterloo",
+    period: "Sept–Dec 2026",
+    description: "I mark assignments and exams for Computer Organization and Design.",
     highlights: [
-      "Low-Compute 3D Head Reconstruction: Developing an FPGA/VHDL-based pipeline for capturing video/images of a human head and generating accurate 3D mesh (OBJ) reconstructions entirely on-device, targeting resource-constrained hardware including low-end mobile phones.",
-      "Neuromorphic Edge Detection on FPGA: Implementing spiking neural networks (leaky integrate-and-fire neurons) in C with a path to VHDL/FPGA, training the network to learn convolutional edge-detection kernels through Hebbian learning - bridging neuroscience-inspired computing with hardware-level implementation.",
+      "My duties for this 150-student course include marking six assignments and marking and proctoring the midterm and final exams.",
     ],
-    tech: ["C", "VHDL", "FPGA", "Python", "OpenCV"],
+    tech: [],
   },
   {
-    role: "Undergraduate Research Student",
-    organization: "MoTech Group, University of Western Ontario - Dr. Yili Tang",
-    period: "May 2025 - Aug 2025",
-    description: "Worked on machine learning methods for predictive maintenance in rail operations as part of the INFORMS RAS Problem Solving Competition.",
+    role: "Undergraduate Research Student, Neuromorphic Vision",
+    organization: "University of Western Ontario · Dr. Roy Eagleson",
+    period: "May–Aug 2026",
+    description: "I built a spiking network in fixed-point VHDL to detect motion in eight directions.",
     highlights: [
-      "Designed and implemented a modular preprocessing pipeline for railway detector data (WPD, WILD, THD, mileage, and operational records).",
-      "Benchmarked linear, ensemble, and deep sequence models for wheel failure prediction and log-loss optimization.",
-      "Improved signal quality (+16.7 dB SNR) and model performance (> 50% reduction in XGBoost log loss).",
+      "The 640-neuron network passed all 484 controlled simulation trials, covering stationary inputs and movements of one cell. Logan Hersen and I coauthored the poster on this work.",
+      "I checked a separate Kria KV260 FPGA prototype against Python and GHDL reference outputs on 150 traffic frames.",
+      "For a parallel project, I used Python, OpenCV, and COLMAP to reconstruct a 3D head mesh from photographs taken at different angles.",
     ],
-    tech: ["Python", "PyTorch", "XGBoost", "Pandas", "NumPy"],
+    tech: ["VHDL", "GHDL", "Kria KV260", "Python", "OpenCV", "COLMAP"],
+  },
+  {
+    role: "Undergraduate Research Student, Railway Predictive Maintenance",
+    organization: "MoTech Group, University of Western Ontario · Dr. Yili Tang",
+    period: "May–Aug 2025",
+    description: "I processed about four million wheel-profile detector readings for our team’s first-place entry in the INFORMS RAS Problem Solving Competition.",
+    highlights: [
+      "I grouped readings by wheel installation so that a replacement wheel started a new history. I combined wheel measurements with impact, truck hunting, and mileage records to build monthly features.",
+      "I benchmarked models for wheel failure prediction. We evaluated tree models on records collected after the training period.",
+      "In follow-up work for the manuscript, I ran TreeSHAP and masked groups of features to test which inputs a five-class XGBoost model relied on. The analysis covered 344 features and 54,146 validation records.",
+    ],
+    tech: ["Python", "XGBoost", "TreeSHAP", "pandas", "NumPy"],
   },
   {
     role: "Software Developer Intern",
     organization: "1VALET",
-    period: "May 2024 - Aug 2024",
-    description: "Contributed to the development of smart-building technology through voice-assistant integration and backend enhancements.",
+    period: "May–Aug 2024",
+    description: "I connected 1VALET’s smart-building notifications to Alexa.",
     highlights: [
-      "Developed an Alexa Skill enabling two-way communication with 1VALET's API, increasing user engagement.",
-      "Implemented a real-time notification system using C# / .NET to improve user response time and reliability.",
-      "Collaborated across product and engineering teams to deploy and test cloud-based communication features.",
+      "I integrated an Alexa Skill with the C#/.NET backend so a delivery or a visitor at the door could trigger a notification through Alexa.",
     ],
     tech: ["C#", ".NET", "Alexa SDK", "REST APIs"],
   },
   {
     role: "Software Engineering Intern",
     organization: "Med-Eng",
-    period: "May 2023 - Aug 2023",
-    description: "Developed desktop and mobile tools to improve video and audio data workflows for specialized protective-equipment systems.",
+    period: "May–Aug 2023",
+    description: "I built Windows and Android tools for device setup and synchronized recording.",
     highlights: [
-      "Built a C# Windows application integrating Scrcpy and ADB for stable device setup and video streaming.",
-      "Created an Android companion app in Kotlin for live audio transfer and synchronized playback.",
-      "Enhanced recording reliability and user experience for internal testing environments.",
+      "The C# Windows application used scrcpy and ADB to configure devices and stream video. The Kotlin companion app transferred live audio for synchronized playback.",
     ],
     tech: ["C#", "Kotlin", "Android", "ADB"],
   },
   {
     role: "Software Developer Intern",
     organization: "BDO Lixar",
-    period: "June 2022 - Sept 2022",
-    description: "Worked on data science and natural language processing tasks to improve prediction accuracy and explore text analytics techniques.",
+    period: "June–Sept 2022",
+    description: "I prepared CSV and JSON data for machine-learning and text-analysis tasks.",
     highlights: [
-      "Achieved 98.3% prediction accuracy using machine learning models trained on the Iris dataset.",
-      "Applied NLP methods with NLTK for tokenization and stemming, and implemented TF-IDF and WordCloud visualizations.",
+      "I used NLTK to split text into tokens and stem words, then built TF-IDF features and visualized word frequencies.",
     ],
     tech: ["Python", "NLTK", "Scikit-learn", "TF-IDF"],
   },
@@ -72,9 +78,7 @@ export function Experience() {
     <section id="experience" className="chapter">
       <div className="fieldbook-shell">
         <FadeIn>
-          <SectionHeading index="04" label="Experience" title="Work log">
-            Select a role to inspect the full scope and technical stack. Recent research appears first.
-          </SectionHeading>
+          <SectionHeading index="05" label="Experience" title="Teaching, research, and engineering" />
         </FadeIn>
         <FadeIn delay={0.08} className="relative border-b border-rule md:ml-6">
           <div className="absolute bottom-0 left-[0.4rem] top-0 hidden w-px bg-rule md:block" aria-hidden="true" />
@@ -83,7 +87,7 @@ export function Experience() {
             return (
               <article key={experience.role + experience.period} className="relative border-t border-rule md:pl-12">
                 <span className={`absolute left-0 top-[2.15rem] hidden h-3 w-3 border md:block ${open ? "border-signal bg-signal" : "border-rule-strong bg-graphite"}`} aria-hidden="true" />
-                <button type="button" onClick={() => setOpenIndex(open ? null : index)} aria-expanded={open} className="grid w-full gap-3 py-6 text-left md:grid-cols-[9.7rem_minmax(15rem,.8fr)_minmax(14rem,1fr)_2rem] md:items-start md:gap-8">
+                <button type="button" onClick={() => setOpenIndex(open ? null : index)} aria-expanded={open} className="grid w-full gap-3 py-6 text-left md:grid-cols-[7.5rem_minmax(0,.85fr)_minmax(0,1fr)_1rem] md:items-start md:gap-5 lg:grid-cols-[9.7rem_minmax(0,.8fr)_minmax(0,1fr)_2rem] lg:gap-8">
                   <span className="font-mono text-[0.68rem] uppercase tracking-[0.15em] text-signal-bright">{experience.period}</span>
                   <span>
                     <span className="block text-lg font-semibold tracking-[-0.04em] text-paper">{experience.role}</span>
@@ -101,7 +105,9 @@ export function Experience() {
                             <li key={highlight} className="flex gap-3"><span className="mt-3 h-px w-3 shrink-0 bg-signal" /><span>{highlight}</span></li>
                           ))}
                         </ul>
-                        <p className="font-mono text-[0.65rem] uppercase leading-6 tracking-[0.14em] text-signal-bright">{experience.tech.join(" / ")}</p>
+                        {experience.tech.length > 0 && (
+                          <p className="font-mono text-[0.65rem] uppercase leading-6 tracking-[0.14em] text-signal-bright">{experience.tech.join(" / ")}</p>
+                        )}
                       </div>
                     </motion.div>
                   )}

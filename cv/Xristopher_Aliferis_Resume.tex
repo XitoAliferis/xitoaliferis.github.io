@@ -1,0 +1,185 @@
+% Layout adapted from Jake Gutierrez's MIT-licensed resume template,
+% based on https://github.com/sb2nov/resume.
+% Build from the repository root with: tectonic -o public cv/Xristopher_Aliferis_Resume.tex
+\documentclass[letterpaper,11pt]{article}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec,enumitem,tabularx}
+\usepackage[english]{babel}
+\usepackage[hidelinks]{hyperref}
+\usepackage{iftex}
+\ifPDFTeX
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\hypersetup{pdftitle={Xristopher Aliferis | Curriculum Vitae},pdfauthor={Xristopher Aliferis}}
+\pagestyle{empty}
+\urlstyle{same}
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-0.5in}
+\addtolength{\textheight}{1in}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+\titleformat{\section}{\vspace{-4pt}\scshape\raggedright\large}{}{0em}{}[\titlerule\vspace{-5pt}]
+\newcommand{\resumeItem}[1]{\item\small{#1\vspace{-2pt}}}
+\newcommand{\resumeSubheading}[4]{%
+  \vspace{-2pt}\item
+  \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    \textbf{#1} & #2 \\
+    \textit{\small #3} & \textit{\small #4}\\
+  \end{tabular*}\vspace{-7pt}}
+\newcommand{\resumeProjectHeading}[2]{%
+  \item\begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    \small\textbf{#1} & \small #2\\
+  \end{tabular*}\vspace{-7pt}}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in,label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+\newcommand{\cvlink}[2]{\href{#1}{\underline{#2}}}
+
+\begin{document}
+\begin{center}
+  \textbf{\Huge Xristopher Aliferis}\\[2pt]
+  \small
+  \cvlink{mailto:xaliferi@uwaterloo.ca}{xaliferi@uwaterloo.ca}
+  $|$ \cvlink{https://xitoaliferis.github.io/}{Portfolio}
+  $|$ \cvlink{https://github.com/XitoAliferis}{GitHub}
+  $|$ \cvlink{https://linkedin.com/in/xristopher-aliferis}{LinkedIn}
+\end{center}
+
+\section{Education}
+\resumeSubHeadingListStart
+  \resumeSubheading{University of Waterloo}{Waterloo, ON}
+    {Master of Mathematics in Computer Science, thesis program}{Sept.\ 2026 -- Aug.\ 2028 (expected)}
+    \resumeItemListStart
+      \resumeItem{David R. Cheriton School of Computer Science. Supervised by Prof.\ Robin Cohen.}
+      \resumeItem{Proposed research: \emph{AI for Safer Online Communities as User Needs Change Over Time}. I plan to study how language models explain local rules, when temporary preferences expire, and how people apply rules after seeing examples.}
+      \resumeItem{Participate in the NSERC CREATE Responsible Artificial Intelligence seminar series. Completed TCPS 2 research ethics training (CORE-2022) in October 2026.}
+    \resumeItemListEnd
+  \resumeSubheading{Western University}{London, ON}
+    {Bachelor of Engineering Science in Software Engineering, with Distinction}{June 2026}
+    \resumeItemListStart
+      \resumeItem{Cumulative average of 90.11/100. Dean's Honor List in all four academic years, 2022--23 to 2025--26.}
+    \resumeItemListEnd
+  \resumeSubheading{University of Miami}{Miami, FL}
+    {Computer Engineering, undergraduate transfer study}{Sept.\ 2021 -- May 2022}
+    \resumeItemListStart
+      \resumeItem{GPA of 3.95/4.0. Dean's List and Provost's Honor Roll in both semesters, President's Honor Roll in fall 2021.}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\section{Graduate Course Projects}
+\resumeSubHeadingListStart
+  \resumeSubheading{When Does a Preference Expire?}{Fall 2026}
+    {CS 886, Topics in Language Models}{\cvlink{https://github.com/XitoAliferis/preference-expiry}{Paper and repository}}
+    \resumeItemListStart
+      \resumeItem{Tested four Qwen3 checkpoints on paired histories in which a deadline edit changes which reply-length preference applies. A rule that ignored the year passed all 768 main histories and failed every year-only edit.}
+      \resumeItem{With thinking enabled, Qwen3-8B answered all 12 questions correctly on 80.5\% of year-only histories, averaged across three decoding seeds. Released the prompts, saved model outputs, and CPU replay code.}
+    \resumeItemListEnd
+  \resumeSubheading{Contrast-Aware Worked Examples for Subreddit Rules}{Fall 2026}
+    {CS 889, Research Methods in HCI}{\cvlink{https://github.com/XitoAliferis/contrast-aware-worked-examples}{Paper, study, and repository}}
+    \resumeItemListStart
+      \resumeItem{Built a study comparing two ways to select examples for applying the rules of Cooking and AskCulinary. Participants then judged new replies using the written rules alone.}
+      \resumeItem{In the 11-person comparison, accuracy on new replies was 85.4\% with contrast-aware examples and 90.8\% with baseline examples (difference $-5.4$ percentage points, approximate 95\% interval $-21.7$ to $+10.9$).}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\section{Research Experience}
+\resumeSubHeadingListStart
+  \resumeSubheading{GASTON revision experiments}{2026}
+    {Collaborative evaluation for a graph-aware model of online communities}{\cvlink{https://arxiv.org/abs/2602.02524v1}{Original preprint}}
+    \resumeItemListStart
+      \resumeItem{Contributed a BERT + Node2Vec baseline and five-seed downstream ablations for a later manuscript revision, with the pretrained graph backbone frozen. The original preprint is by O.~Wloch, L.~Hebert, R.~Cohen, and L.~Golab.}
+    \resumeItemListEnd
+  \resumeSubheading{Undergraduate Research Student, Neuromorphic Vision}{May -- Aug.\ 2026}
+    {NSERC USRA, Western University, Prof.\ Roy Eagleson}{London, ON}
+    \resumeItemListStart
+      \resumeItem{Developed an eight-direction VHDL motion detector with 640 spiking neurons. It passed all 484 controlled simulation cases. Verified a separate Kria KV260 FPGA implementation against Python and GHDL on 150 traffic frames.}
+      \resumeItem{Built a separate Python pipeline for multi-view head reconstruction using camera poses, voxel carving, stereo matching, and mesh export.}
+    \resumeItemListEnd
+  \resumeSubheading{Undergraduate Research Student, Railway Predictive Maintenance}{May -- Aug.\ 2025}
+    {NSERC USRA, MoTech Group, Western University, Prof.\ Yili Tang}{London, ON}
+    \resumeItemListStart
+      \resumeItem{Denoised detector readings, reconstructed sparse signals, and combined measurements recorded at different rates. Used forward-in-time validation to benchmark tree models for wheel failure prediction.}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\newpage
+\section{Research Outputs and Presentations}
+\resumeSubHeadingListStart
+  \resumeProjectHeading{Manuscripts and reports}{}
+    \resumeItemListStart
+      \resumeItem{\textbf{X.~Aliferis} and R.~Cohen (2026). \emph{Advancing a graph-aware social transformer for online networks: ablation studies and user preferences under changing landscapes}. Working paper in preparation for Canadian AI.}
+      \resumeItem{R.~Cohen, L.~Kopp, A.~Kates, R.~Cao, and \textbf{X.~Aliferis} (2026). \emph{LLMs for Dramaturgy in Live Performances: Cautions about Bias, Misalignment and Marginalization}. Under review at the CLIP 2027 workshop at AAAI-27.}
+      \resumeItem{\textbf{X.~Aliferis}, Y.~Tang, F.~Heidari, and T.~Wei (2025). \emph{Data Processing and Model Benchmarking for Predictive Maintenance}. Unpublished internal technical report, Western University.}
+    \resumeItemListEnd
+  \resumeProjectHeading{Presentations}{}
+    \resumeItemListStart
+      \resumeItem{\emph{Circuit-Derived Spiking Networks for Motion}. Poster with Logan Hersen at Western Engineering Undergraduate Summer Research Day, London, ON, Aug.\ 18, 2026.}
+      \resumeItem{\emph{Data Processing and Model Benchmarking for Predictive Maintenance in Railways: A Modular Pipeline Approach}. Presented at the INFORMS Annual Meeting, Atlanta, Oct.\ 27, 2025 (X.~Aliferis, F.~Heidari, T.~Wei), and the \cvlink{https://www.youtube.com/watch?v=JdhN4NuSU6A}{INFORMS RAS webinar}, Mar.\ 16, 2026.}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\section{Awards and Scholarships}
+\resumeSubHeadingListStart
+  \resumeProjectHeading{David R. Cheriton Graduate Scholarship in Computer Science}{2027 award}
+    \resumeItemListStart
+      \resumeItem{University of Waterloo. CAD \$10,000, announced in November 2026.}
+    \resumeItemListEnd
+  \resumeProjectHeading{NSERC Undergraduate Student Research Awards}{2025 and 2026}
+    \resumeItemListStart
+      \resumeItem{Supported summer research in railway predictive maintenance (2025) and neuromorphic vision (2026).}
+    \resumeItemListEnd
+  \resumeProjectHeading{First place, INFORMS Railway Applications Section Problem Solving Competition}{2025}
+    \resumeItemListStart
+      \resumeItem{Team MoTech, Western University.}
+    \resumeItemListEnd
+  \resumeProjectHeading{Western University In-Course Scholarship (Year IV)}{2025}
+\resumeSubHeadingListEnd
+
+\section{Teaching and Industry Experience}
+\resumeSubHeadingListStart
+  \resumeSubheading{Teaching Assistant, CS 251 Computer Organization and Design}{Sept.\ -- Dec.\ 2026}
+    {David R. Cheriton School of Computer Science, University of Waterloo}{Waterloo, ON}
+    \resumeItemListStart
+      \resumeItem{Responsibilities cover marking six assignments and two exams and proctoring the exams in a course of 150 students.}
+    \resumeItemListEnd
+  \resumeSubheading{Software Developer Intern, 1VALET}{May -- Aug.\ 2024}
+    {Smart-building software}{Ottawa, ON}
+    \resumeItemListStart
+      \resumeItem{Integrated an Alexa Skill with the C\#/.NET backend so deliveries and visitors at the door could trigger Alexa notifications.}
+    \resumeItemListEnd
+  \resumeSubheading{Software Engineering Intern, Med-Eng}{May -- Aug.\ 2023}
+    {Device software}{Ottawa, ON}
+    \resumeItemListStart
+      \resumeItem{Built a C\# Windows setup tool using Scrcpy/ADB and a Kotlin Android companion for live audio and video synchronization.}
+    \resumeItemListEnd
+  \resumeSubheading{Software Developer Intern, BDO Lixar}{June -- Sept.\ 2022}
+    {Text processing}{Ottawa, ON}
+    \resumeItemListStart
+      \resumeItem{Processed CSV and JSON data and used NLTK tokenization, stemming, and TF-IDF features for text analysis.}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\section{Selected Engineering Projects}
+\resumeSubHeadingListStart
+  \resumeProjectHeading{PulseBook, Software Engineering Design II capstone}{2025--26}
+    \resumeItemListStart
+      \resumeItem{Contributed to the team's Go backend for an educational limit-order-book simulator with JSON APIs, order matching, and local snapshots. Tested registration, session persistence, and the learning tracker.}
+    \resumeItemListEnd
+  \resumeProjectHeading{Small-model algorithmic reasoning}{2025}
+    \resumeItemListStart
+      \resumeItem{Led the Towers of Hanoi benchmark for a four-person \cvlink{https://xitoaliferis.github.io/LORA_manuscript.pdf}{course study}. Ran LoRA fine-tuning on Qwen2.5-1.5B and evaluated move legality and state consistency.}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.15in,label={}]
+  \item\small{\textbf{Languages and systems:} Python, C++, C\#, VHDL, Git, GHDL, and OpenCV. Project experience with Go.\\
+    \textbf{ML and evaluation:} PyTorch, Transformers, PEFT/LoRA, scikit-learn, XGBoost, temporal validation, and ablation studies.}
+\end{itemize}
+\end{document}

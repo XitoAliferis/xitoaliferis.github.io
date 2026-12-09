@@ -16,10 +16,10 @@ export default function Home() {
       <Navigation />
       <Hero />
       <About />
+      <Education />
       <Research />
       <Publications />
       <Experience />
-      <Education />
       <Awards />
       <Projects />
       <Footer />

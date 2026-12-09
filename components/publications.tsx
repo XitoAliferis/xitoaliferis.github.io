@@ -5,43 +5,108 @@ import { AnimatePresence, motion } from "framer-motion"
 import { FadeIn } from "@/components/motion"
 import { SectionHeading } from "@/components/section-heading"
 
-const paper = {
-  title: "Data Processing and Model Benchmarking for Predictive Maintenance in Railways: A Modular Pipeline Approach",
-  authors: "Xristopher Aliferis, Farzan Heidari, Tangjian Wei, Yili Tang",
-  venue: "Preprint / 2025",
-  abstract: "Predictive maintenance (PdM) is increasingly critical for railway operations, where timely interventions can reduce costs, improve safety, and prevent unplanned failures. A major challenge lies in the heterogeneity and poor quality of condition monitoring data, which often suffer from sparsity, noise, misalignment, and missing values. This paper presents a modular preprocessing pipeline tailored to railway sensor streams, integrating multi-scale denoising, trend extraction, and temporally consistent data fusion across wheel profile (WPD), wheel impact load (WILD), truck hunting (THD), mileage, and operational records. We benchmark models ranging from linear baselines to ensemble and deep sequence architectures under forward-in-time validation, showing that preprocessing quality strongly affects predictive performance. The framework demonstrates reliable transformation of noisy, heterogeneous detector data into actionable insights for railway asset management.",
-}
+const manuscripts = [
+  {
+    title: "Advancing a graph-aware social transformer for online networks: ablation studies and user preferences under changing landscapes",
+    status: "Working paper in preparation",
+    year: "2026",
+    authors: "X. Aliferis and R. Cohen",
+    detail: "Robin Cohen and I are preparing this paper for the Canadian AI conference.",
+  },
+  {
+    title: "LLMs for Dramaturgy in Live Performances: Cautions about Bias, Misalignment and Marginalization",
+    status: "Workshop submission under review",
+    year: "2026",
+    authors: "R. Cohen, L. Kopp, A. Kates, R. Cao, and X. Aliferis",
+    detail: "Submitted to Creative AI for Live Interactive Performances (CLIP 2027), a workshop at AAAI-27.",
+  },
+  {
+    title: "Data Processing and Model Benchmarking for Predictive Maintenance",
+    status: "Unpublished internal technical report",
+    year: "2025",
+    authors: "X. Aliferis, Y. Tang, F. Heidari, and T. Wei",
+    detail: "At Western, we combined wheel measurements, detector readings, and mileage records into a time-ordered dataset. We tested how well models trained on earlier observations predicted later maintenance outcomes.",
+  },
+]
+
+const presentations = [
+  {
+    title: "Circuit-Derived Spiking Networks for Motion",
+    appearances: [
+      { kind: "Poster", venue: "Western Engineering Undergraduate Summer Research Day, London, Ontario · Joint poster with Logan Hersen", date: "Aug 18, 2026" },
+    ],
+  },
+  {
+    title: "Data Processing and Model Benchmarking for Predictive Maintenance in Railways: A Modular Pipeline Approach",
+    appearances: [
+      { kind: "Webinar", venue: "INFORMS Railway Applications Section, online", date: "Mar 16, 2026", link: { label: "Watch the webinar", href: "https://www.youtube.com/watch?v=JdhN4NuSU6A" } },
+      { kind: "Competition talk", venue: "INFORMS Annual Meeting, Atlanta · X. Aliferis, F. Heidari, and T. Wei", date: "Oct 27, 2025", link: { label: "Conference program", href: "https://connect.informs.org/railway-applications/new-item2/presentations/2025-atlanta" } },
+    ],
+  },
+]
 
 export function Publications() {
-  const [expanded, setExpanded] = useState(false)
+  const [openIndex, setOpenIndex] = useState<number | null>(null)
+
   return (
     <section id="publications" className="chapter">
       <div className="fieldbook-shell">
         <FadeIn>
-          <SectionHeading index="03" label="Publication" title="Research output" />
+          <SectionHeading index="04" label="Research outputs" title="Papers and presentations" />
         </FadeIn>
         <FadeIn delay={0.08}>
-          <article className="tech-panel grid overflow-hidden lg:grid-cols-[11rem_minmax(0,1fr)]">
-            <div className="border-b border-rule bg-graphite-raised p-6 lg:border-b-0 lg:border-r">
-              <p className="mono-label text-signal-bright">PUB_001</p>
-              <p className="mt-7 font-mono text-[0.67rem] uppercase leading-7 tracking-[0.15em] text-paper-dim">Preprint<br />2025<br />Rail PdM</p>
-            </div>
-            <div className="p-6 sm:p-8">
-              <h3 className="max-w-4xl text-[clamp(1.35rem,2.7vw,1.85rem)] font-semibold leading-[1.25] tracking-[-0.05em] text-paper">{paper.title}</h3>
-              <p className="mt-4 text-sm leading-6 text-paper-dim">{paper.authors}</p>
-              <p className="mt-2 font-mono text-[0.67rem] uppercase tracking-[0.16em] text-signal-bright">{paper.venue}</p>
-              <button type="button" onClick={() => setExpanded((open) => !open)} aria-expanded={expanded} className="mt-7 flex w-full items-center justify-between border-t border-rule pt-5 text-left font-mono text-[0.7rem] uppercase tracking-[0.18em] text-paper-dim hover:text-paper">
-                <span>{expanded ? "Hide abstract" : "Read abstract"}</span><span className="text-signal-bright">{expanded ? "-" : "+"}</span>
-              </button>
-              <AnimatePresence initial={false}>
-                {expanded && (
-                  <motion.p initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="mt-5 overflow-hidden text-sm leading-7 text-paper-dim sm:text-base">
-                    {paper.abstract}
-                  </motion.p>
-                )}
-              </AnimatePresence>
-            </div>
-          </article>
+          <h3 className="mono-label mb-4 text-signal-bright">Manuscripts and reports</h3>
+          <div className="border-b border-rule">
+            {manuscripts.map((paper, index) => {
+              const open = openIndex === index
+              return (
+                <article key={paper.title} className="border-t border-rule">
+                  <h4>
+                    <button
+                      type="button"
+                      aria-expanded={open}
+                      onClick={() => setOpenIndex(open ? null : index)}
+                      className="grid w-full grid-cols-[1fr_auto] gap-x-4 gap-y-2 py-5 text-left sm:grid-cols-[4rem_1fr_auto] sm:gap-x-6"
+                    >
+                      <span className="col-span-2 font-mono text-xs text-paper-dim sm:col-span-1 sm:pt-1">{paper.year}</span>
+                      <span>
+                        <span className="block font-semibold leading-snug text-paper sm:text-lg">{paper.title}</span>
+                        <span className="mt-2 block text-sm font-normal text-signal-bright">{paper.status}</span>
+                      </span>
+                      <span className="font-mono text-signal-bright" aria-hidden="true">{open ? "−" : "+"}</span>
+                    </button>
+                  </h4>
+                  <AnimatePresence initial={false}>
+                    {open && (
+                      <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
+                        <div className="mb-5 max-w-3xl space-y-2 border-l border-signal pl-4 text-sm leading-6 text-paper-dim sm:ml-[5.5rem]">
+                          <p className="text-paper">{paper.authors}</p>
+                          <p>{paper.detail}</p>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </article>
+              )
+            })}
+          </div>
+          <h3 className="mono-label mb-4 mt-10 text-signal-bright">Presentations</h3>
+          <div className="border-b border-rule">
+            {presentations.map((presentation) => (
+              <article key={presentation.title} className="grid gap-4 border-t border-rule py-5 md:grid-cols-2 md:gap-10">
+                <h4 className="font-semibold leading-snug text-paper">{presentation.title}</h4>
+                <ul className="space-y-4 text-sm leading-6 text-paper-dim">
+                  {presentation.appearances.map((appearance) => (
+                    <li key={appearance.kind}>
+                      <span className="block text-paper">{appearance.kind} · {appearance.date}</span>
+                      {appearance.venue}
+                      {"link" in appearance && appearance.link && <div><a href={appearance.link.href} className="editorial-link mt-2">{appearance.link.label}</a></div>}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
         </FadeIn>
       </div>
     </section>

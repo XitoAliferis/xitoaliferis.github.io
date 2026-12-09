@@ -15,9 +15,9 @@ const mono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "Xristopher Aliferis | Machine Learning Research",
+  title: "Xristopher Aliferis | Computer Science at Waterloo",
   description:
-    "Xristopher Aliferis - incoming MMath student at the University of Waterloo, working across explainable AI, optimization theory, and neuromorphic computing.",
+    "Xristopher Aliferis is a computer science MMath student at the University of Waterloo studying how AI can explain community rules and respond to changing user preferences. Explore his coursework, teaching, and research.",
   icons: { icon: "/favicon.ico" },
 }
 

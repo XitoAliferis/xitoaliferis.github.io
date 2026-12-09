@@ -9,8 +9,8 @@ export function Footer() {
         <div className="fieldbook-shell grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
           <div>
             <p className="mono-label mb-4 text-signal-bright">Contact</p>
-            <a href="mailto:xaliferi@uwo.ca" className="break-all text-[clamp(1.45rem,3.3vw,2.35rem)] font-semibold tracking-[-0.055em] text-paper transition-colors hover:text-signal-bright">
-              xaliferi@uwo.ca
+            <a href="mailto:xaliferi@uwaterloo.ca" className="break-all text-[clamp(1.45rem,3.3vw,2.35rem)] font-semibold tracking-[-0.055em] text-paper transition-colors hover:text-signal-bright">
+              xaliferi@uwaterloo.ca
             </a>
             <p className="mt-6 text-sm text-paper-dim">Xristopher Aliferis &copy; {new Date().getFullYear()}</p>
           </div>

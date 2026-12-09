@@ -4,10 +4,9 @@ import { useEffect, useRef, useState } from "react"
 import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion"
 
 const roles = [
-  "Incoming MMath @ Waterloo",
-  "Explainable AI Researcher",
-  "Neuromorphic + FPGA Builder",
-  "Software Engineer",
+  "MMath student at Waterloo",
+  "Online communities researcher",
+  "CS 251 teaching assistant",
 ]
 
 function TypedRole() {
@@ -35,12 +34,14 @@ function TypedRole() {
     return () => window.clearTimeout(timeout)
   }, [characters, deleting, reduceMotion, role])
 
-  const visible = reduceMotion ? roles[0] : roles[role].slice(0, characters)
-
   return (
     <span className="font-mono text-[clamp(0.95rem,1.5vw,1.08rem)] tracking-[0.02em] text-signal-bright">
-      {visible}
-      <span className="ml-1 inline-block h-[1.15em] w-[2px] translate-y-[0.18em] animate-pulse bg-signal-bright" aria-hidden="true" />
+      <span className="sr-only">{roles[0]}</span>
+      <span aria-hidden="true" className="hidden motion-reduce:inline">{roles[0]}</span>
+      <span aria-hidden="true" className="motion-reduce:hidden">
+        {roles[role].slice(0, characters)}
+        <span className="ml-1 inline-block h-[1.15em] w-[2px] translate-y-[0.18em] animate-pulse bg-signal-bright" />
+      </span>
     </span>
   )
 }
@@ -213,11 +214,11 @@ export function Hero() {
 
   return (
     <section
-      className="hero-frame relative flex min-h-[100svh] flex-col overflow-hidden pt-[4.5rem]"
+      className="hero-frame relative flex min-h-[89svh] flex-col overflow-hidden pt-[4.5rem]"
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
     >
-      {!reduceMotion && <canvas ref={canvasRef} className="pointer-events-none absolute inset-0 hidden opacity-80 lg:block" aria-hidden="true" />}
+      <canvas ref={canvasRef} className="pointer-events-none absolute inset-0 hidden opacity-80 lg:motion-safe:block" aria-hidden="true" />
       <motion.div
         className="pointer-events-none absolute right-[-14rem] top-[17%] h-[33rem] w-[46rem] bg-[radial-gradient(circle,rgba(224,49,49,.12),transparent_68%)]"
         style={reduceMotion ? undefined : { x: washX, y: washY }}
@@ -237,7 +238,7 @@ export function Hero() {
       <div className="hero-body fieldbook-shell flex flex-1 items-center pb-12 pt-16">
         <div className="hero-copy max-w-[43rem]">
           <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.42 }} className="hero-label mono-label mb-8 flex items-center gap-4 text-signal-bright">
-            <span className="h-px w-9 bg-signal" /> Research / engineering portfolio
+            <span className="h-px w-9 bg-signal" /> Computer science / University of Waterloo
           </motion.p>
           <motion.h1 initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.52, delay: 0.05 }} className="hero-title text-[clamp(3.65rem,7.2vw,6.2rem)] font-bold leading-[0.92] tracking-[-0.095em] text-paper">
             Xristopher<br /><span className="text-signal-bright">Aliferis</span>
@@ -246,25 +247,24 @@ export function Hero() {
             <TypedRole />
           </motion.div>
           <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.46, delay: 0.24 }} className="hero-summary mt-7 max-w-[34rem] text-base leading-8 text-paper-dim sm:text-lg">
-            I develop machine-learning systems that are interpretable, theoretically grounded, and efficient enough for real hardware.
+            The same comment can be welcome in one subreddit and break a rule in another. I study how AI can explain that difference and adapt as a reader’s preferences change.
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.46, delay: 0.31 }} className="hero-actions mt-10 flex flex-wrap gap-x-9 gap-y-6">
-            <a className="editorial-link" href="mailto:xaliferi@uwo.ca">Contact me <span aria-hidden="true">-&gt;</span></a>
+            <a className="editorial-link" href="mailto:xaliferi@uwaterloo.ca">Contact me <span aria-hidden="true">-&gt;</span></a>
             <a className="editorial-link" href="/Xristopher_Aliferis_Resume.pdf" target="_blank" rel="noopener noreferrer">View CV <span aria-hidden="true">-&gt;</span></a>
           </motion.div>
         </div>
       </div>
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.45, delay: 0.45 }} className="hero-evidence fieldbook-shell grid border-y border-rule sm:grid-cols-3">
         {[
-          ["Now", "Incoming MMath", "Waterloo / Sept 2026"],
-          ["Focus", "Explainable AI", "Theory + hardware"],
-          ["Output", "Rail PdM pipeline", "Preprint / 2025"],
-        ].map(([label, detail, note], index) => (
-          <div key={label} className={`hero-evidence-item py-5 sm:px-6 ${index > 0 ? "border-t border-rule sm:border-l sm:border-t-0" : ""}`}>
-            <p className="mono-label text-signal-bright">{label}</p>
-            <p className="mt-2 text-sm font-medium text-paper">{detail}</p>
-            <p className="mt-1 font-mono text-[0.66rem] uppercase tracking-[0.15em] text-paper-dim">{note}</p>
-          </div>
+          ["Coursework", "Language models and HCI", "#coursework"],
+          ["Research", "AI for safer online communities", "#research-proposal"],
+          ["Teaching", "CS 251 · Computer Organization and Design", "#experience"],
+        ].map(([label, detail, href], index) => (
+          <a key={href} href={href} className={`hero-evidence-item group flex items-baseline justify-between gap-4 py-3 sm:block sm:px-6 ${index > 0 ? "border-t border-rule sm:border-l sm:border-t-0" : ""}`}>
+            <span className="mono-label shrink-0 text-signal-bright">{label} <span aria-hidden="true">↓</span></span>
+            <span className="text-right text-sm font-medium text-paper group-hover:text-signal-bright sm:mt-2 sm:block sm:text-left">{detail}</span>
+          </a>
         ))}
       </motion.div>
     </section>

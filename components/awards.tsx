@@ -6,43 +6,55 @@ import { FadeIn } from "@/components/motion"
 import { SectionHeading } from "@/components/section-heading"
 
 const featured = {
-  title: "INFORMS RAS Problem Solving Competition - 1st Place Winner",
-  organization: "INFORMS Railway Applications Section",
-  year: "2025",
-  description: "First place in the 2025 INFORMS Railway Applications Section Problem Solving Competition for developing a predictive maintenance framework using machine learning on railway detector data.",
+  title: "David R. Cheriton Graduate Scholarship in Computer Science",
+  organization: "University of Waterloo",
+  year: "2027",
+  description: "Waterloo notified me in November 2026 that I had received this $10,000 CAD scholarship for the 2027 award year.",
 }
 
 const researchFunding = [
   {
-    title: "NSERC Undergraduate Student Research Award (USRA)",
+    title: "NSERC Undergraduate Student Research Award",
     year: "2026",
-    description: "Competitive national research award supporting undergraduate work in neuromorphic computing and 3D head reconstruction under Dr. Roy Eagleson.",
+    description: "Supported my summer research on neuromorphic vision with Dr. Roy Eagleson at Western.",
   },
   {
-    title: "NSERC Undergraduate Student Research Award (USRA)",
+    title: "NSERC Undergraduate Student Research Award",
     year: "2025",
-    description: "Competitive national research award supporting undergraduate work in machine learning and predictive maintenance under Dr. Yili Tang at the MoTech Group.",
+    description: "Supported my work on predictive maintenance for railways with Dr. Yili Tang at Western’s MoTech Group.",
   },
 ]
 
 const additional = [
   {
-    title: "UWO In-Course Scholarships Year IV",
-    organization: "University of Western Ontario",
-    year: "2025",
-    description: "Awarded to top students across the university entering fourth year with competitive academic averages, recognizing high academic achievement in third year.",
+    title: "First place, RAS Problem Solving Competition",
+    organization: "INFORMS Railway Applications Section",
+    year: "Oct 2025",
+    description: "Our team won first place for a pipeline that used railway detector data to predict maintenance needs. We presented the work at the INFORMS Annual Meeting in Atlanta.",
   },
   {
-    title: "Dean's List",
-    organization: "University of Western Ontario",
-    year: "2023, 2024, 2025, 2026",
-    description: "Recognized for sustained academic excellence ranking among the top students in the Faculty of Engineering across all four years.",
+    title: "Best .Tech Domain Name",
+    organization: "Major League Hacking / Cal Hacks 12.0",
+    year: "Oct 2025",
+    description: "Our Roominate team received the Major League Hacking prize at Cal Hacks 12.0.",
   },
   {
-    title: "The President's Honor Roll",
+    title: "UWO In-Course Scholarship (Year IV)",
+    organization: "University of Western Ontario",
+    year: "Oct 2025",
+    description: "I received this scholarship for my third-year academic results as I entered my final year of software engineering.",
+  },
+  {
+    title: "Dean’s Honor List",
+    organization: "University of Western Ontario",
+    year: "2022–2026",
+    description: "Named to the Faculty of Engineering list each academic year from 2022–23 through 2025–26.",
+  },
+  {
+    title: "Dean’s List, Provost’s and President’s Honor Rolls",
     organization: "University of Miami",
-    year: "2022",
-    description: "Awarded to undergraduate students who have attained the highest possible scholastic achievement for the semester.",
+    year: "2021–2022",
+    description: "I earned Dean’s List and Provost’s Honor Roll in fall 2021 and spring 2022, and President’s Honor Roll in fall 2021.",
   },
 ]
 
@@ -56,7 +68,7 @@ export function Awards() {
         </FadeIn>
         <FadeIn delay={0.08} className="grid gap-5 lg:grid-cols-[1.05fr_.95fr]">
           <article className="relative overflow-hidden border border-signal/60 bg-signal/5 p-6 sm:p-8">
-            <p className="mono-label text-signal-bright">Featured result / 1st place</p>
+            <p className="mono-label text-signal-bright">Graduate scholarship</p>
             <h3 className="mt-6 text-[clamp(1.45rem,2.5vw,2rem)] font-semibold leading-tight tracking-[-0.055em] text-paper">{featured.title}</h3>
             <p className="mt-3 font-mono text-[0.67rem] uppercase tracking-[0.17em] text-signal-bright">{featured.organization} / {featured.year}</p>
             <p className="mt-6 text-sm leading-7 text-paper-dim sm:text-base">{featured.description}</p>
@@ -78,16 +90,16 @@ export function Awards() {
           </div>
         </FadeIn>
         <FadeIn delay={0.13} className="mt-5 border-b border-rule">
-          <p className="mono-label border-t border-rule py-5 text-signal-bright">Additional academic recognition</p>
+          <p className="mono-label border-t border-rule py-5 text-signal-bright">Competitions and academic honors</p>
           {additional.map((award, index) => {
             const open = openIndex === index
             return (
               <article key={award.title} className="border-t border-rule">
-                <button type="button" onClick={() => setOpenIndex(open ? null : index)} aria-expanded={open} className="grid w-full gap-2 py-5 text-left sm:grid-cols-[minmax(14rem,1fr)_minmax(12rem,.65fr)_9rem_2rem] sm:items-center sm:gap-6">
+                <button type="button" onClick={() => setOpenIndex(open ? null : index)} aria-expanded={open} className="grid w-full gap-2 py-5 text-left md:grid-cols-[minmax(0,1fr)_minmax(0,.75fr)_7rem_1rem] md:items-center md:gap-5">
                   <span className="font-medium text-paper">{award.title}</span>
                   <span className="text-sm text-paper-dim">{award.organization}</span>
                   <span className="font-mono text-[0.67rem] uppercase tracking-[0.15em] text-signal-bright">{award.year}</span>
-                  <span className="font-mono text-signal-bright sm:text-right">{open ? "-" : "+"}</span>
+                  <span className="font-mono text-signal-bright md:text-right" aria-hidden="true">{open ? "-" : "+"}</span>
                 </button>
                 <AnimatePresence initial={false}>
                   {open && (
