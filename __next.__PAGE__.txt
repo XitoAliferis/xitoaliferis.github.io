@@ -1,16 +1,16 @@
 1:"$Sreact.fragment"
-2:I[13474,["/_next/static/chunks/24b052adb0d3d5e0.js"],"Navigation"]
-3:I[85161,["/_next/static/chunks/24b052adb0d3d5e0.js"],"Hero"]
-4:I[20608,["/_next/static/chunks/24b052adb0d3d5e0.js"],"About"]
-5:I[27411,["/_next/static/chunks/24b052adb0d3d5e0.js"],"Research"]
-6:I[64509,["/_next/static/chunks/24b052adb0d3d5e0.js"],"Publications"]
-7:I[66082,["/_next/static/chunks/24b052adb0d3d5e0.js"],"Experience"]
-8:I[71759,["/_next/static/chunks/24b052adb0d3d5e0.js"],"Education"]
-9:I[81400,["/_next/static/chunks/24b052adb0d3d5e0.js"],"Awards"]
-a:I[80976,["/_next/static/chunks/24b052adb0d3d5e0.js"],"Projects"]
-b:I[76841,["/_next/static/chunks/24b052adb0d3d5e0.js"],"Footer"]
-c:I[18191,["/_next/static/chunks/24b052adb0d3d5e0.js"],"BackToTop"]
+2:I[13474,["/_next/static/chunks/d9dd1ac2eb5564bb.js"],"Navigation"]
+3:I[85161,["/_next/static/chunks/d9dd1ac2eb5564bb.js"],"Hero"]
+4:I[20608,["/_next/static/chunks/d9dd1ac2eb5564bb.js"],"About"]
+5:I[71759,["/_next/static/chunks/d9dd1ac2eb5564bb.js"],"Education"]
+6:I[27411,["/_next/static/chunks/d9dd1ac2eb5564bb.js"],"Research"]
+7:I[64509,["/_next/static/chunks/d9dd1ac2eb5564bb.js"],"Publications"]
+8:I[66082,["/_next/static/chunks/d9dd1ac2eb5564bb.js"],"Experience"]
+9:I[81400,["/_next/static/chunks/d9dd1ac2eb5564bb.js"],"Awards"]
+a:I[80976,["/_next/static/chunks/d9dd1ac2eb5564bb.js"],"Projects"]
+b:I[76841,["/_next/static/chunks/d9dd1ac2eb5564bb.js"],"Footer"]
+c:I[18191,["/_next/static/chunks/d9dd1ac2eb5564bb.js"],"BackToTop"]
 d:I[97367,["/_next/static/chunks/42879de7b8087bc9.js"],"OutletBoundary"]
 e:"$Sreact.suspense"
-0:{"buildId":"zRicM-nvccGZ2Cta2lW4s","rsc":["$","$1","c",{"children":[["$","main",null,{"className":"min-h-screen overflow-x-hidden","children":[["$","$L2",null,{}],["$","$L3",null,{}],["$","$L4",null,{}],["$","$L5",null,{}],["$","$L6",null,{}],["$","$L7",null,{}],["$","$L8",null,{}],["$","$L9",null,{}],["$","$La",null,{}],["$","$Lb",null,{}],["$","$Lc",null,{}]]}],[["$","script","script-0",{"src":"/_next/static/chunks/24b052adb0d3d5e0.js","async":true}]],["$","$Ld",null,{"children":["$","$e",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]]}],"loading":null,"isPartial":false}
+0:{"buildId":"Lmt0RaZZBikyIQSr5Wqvp","rsc":["$","$1","c",{"children":[["$","main",null,{"className":"min-h-screen overflow-x-hidden","children":[["$","$L2",null,{}],["$","$L3",null,{}],["$","$L4",null,{}],["$","$L5",null,{}],["$","$L6",null,{}],["$","$L7",null,{}],["$","$L8",null,{}],["$","$L9",null,{}],["$","$La",null,{}],["$","$Lb",null,{}],["$","$Lc",null,{}]]}],[["$","script","script-0",{"src":"/_next/static/chunks/d9dd1ac2eb5564bb.js","async":true}]],["$","$Ld",null,{"children":["$","$e",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]]}],"loading":null,"isPartial":false}
 f:null
