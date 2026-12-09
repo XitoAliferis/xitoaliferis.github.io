@@ -9,9 +9,8 @@ const researchQuestions = [
   {
     code: "Community norms",
     title: "Which rule applies here?",
-    description: "Building on Olha Wloch’s GASTON thesis, I plan to use shared participation to find related subreddits with different rules. I’ll give the same language model a held-out comment alone, with local rules, or with rules and examples that illustrate the differences.",
+    description: "I’ll look for subreddits that share participants and have different rules. I’ll test the same language model on each held-out comment alone, with its subreddit’s rules, and with both the rules and examples showing how the communities differ.",
     evaluation: "I’ll compare decisions with human judgments and check whether each explanation identifies and applies the relevant rule.",
-    reading: { label: "Read the GASTON thesis", href: "https://hdl.handle.net/10012/22835" },
   },
   {
     code: "Preference changes",
@@ -66,16 +65,14 @@ export function Research() {
               <h4 className="text-xl font-semibold tracking-[-0.045em] text-paper">{question.title}</h4>
               <p className="mt-4 text-sm leading-7 text-paper-dim">{question.description}</p>
               <p className="mt-3 text-sm leading-7 text-paper-dim">{question.evaluation}</p>
-              {question.reading && <a href={question.reading.href} className="editorial-link mt-5">{question.reading.label}</a>}
             </motion.article>
           ))}
         </StaggerChildren>
         <FadeIn className="mt-8 border-t border-rule pt-6">
-          <h3 className="text-xl font-semibold tracking-tight text-paper">Earlier experiments with GASTON</h3>
+          <h3 className="text-xl font-semibold tracking-tight text-paper">Earlier experiments in community modelling</h3>
           <p className="mt-3 max-w-prose text-sm leading-7 text-paper-dim">
-            For a later revision of GASTON, I added a baseline that combined BERT text embeddings with Node2Vec graph embeddings. I repeated downstream evaluations across five random seeds while holding the pretrained graph model fixed.
+            For a revision of an existing model of online communities, I added a baseline that combined BERT text embeddings with Node2Vec graph embeddings. I repeated the downstream evaluations with five random seeds and kept the pretrained graph model fixed.
           </p>
-          <a className="editorial-link mt-4" href="https://arxiv.org/abs/2602.02524v1">Original preprint by Wloch, Hebert, Cohen and Golab</a>
         </FadeIn>
       </div>
     </section>
