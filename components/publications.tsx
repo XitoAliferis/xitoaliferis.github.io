@@ -1,9 +1,3 @@
-"use client"
-
-import { useState } from "react"
-import { AnimatePresence, motion } from "framer-motion"
-import { FadeIn } from "@/components/motion"
-import { SectionHeading } from "@/components/section-heading"
 import { courseProjects } from "@/lib/course-projects"
 
 const manuscripts = [
@@ -47,89 +41,79 @@ const presentations = [
 ]
 
 export function Publications() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null)
-
   return (
-    <section id="publications" className="chapter">
-      <div id="research" className="fieldbook-shell scroll-mt-24">
-        <FadeIn>
-          <SectionHeading index="03" label="Research outputs" title="Papers and presentations" />
-        </FadeIn>
-        <FadeIn delay={0.08}>
-          <h3 className="mono-label mb-4 text-signal-bright">Papers and reports</h3>
-          <div className="border-b border-rule">
-            {courseProjects.map((paper) => (
-              <article key={paper.id} id={paper.id} tabIndex={-1} aria-labelledby={`${paper.id}-title`} className="scroll-mt-24 border-t border-rule py-7 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal-bright sm:grid sm:grid-cols-[4rem_minmax(0,1fr)] sm:gap-x-6">
-                <p className="mb-2 whitespace-nowrap font-mono text-xs text-paper-dim sm:pt-1">Fall 2026</p>
-                <div className="lg:grid lg:grid-cols-[minmax(0,.85fr)_minmax(0,1fr)] lg:gap-10">
+    <section id="publications" className="chapter" aria-labelledby="papers-title">
+      <div className="fieldbook-shell" id="research">
+        <h2 className="chapter-title" id="papers-title">
+          Papers and presentations
+        </h2>
+        <h3 className="subheading">Papers and reports</h3>
+        <div className="bibliography">
+          {courseProjects.map((paper) => (
+            <article key={paper.id} id={paper.id} className="citation" tabIndex={-1}>
+              <div className="citation-date course-citation">
+                <span>{paper.term}</span>
+                <span className="date-divider" aria-hidden="true">
+                  {" "}
+                  ·{" "}
+                </span>
+                <span>{paper.code}</span>
+              </div>
+              <div>
+                <h4>
+                  <a href={paper.links.manuscript}>{paper.title}</a>
+                </h4>
+                <p className="authors">Xristopher Aliferis</p>
+                <details className="evidence-detail">
+                  <summary>Study and findings</summary>
                   <div>
-                    <h4 id={`${paper.id}-title`} className="font-semibold leading-snug text-paper sm:text-lg">{paper.title}</h4>
-                    <p className="mt-2 text-sm text-signal-bright">{paper.code}</p>
-                    <p className="mt-2 text-sm text-paper-dim">Xristopher Aliferis</p>
-                  </div>
-                  <div className="mt-4 space-y-3 text-sm leading-7 text-paper-dim lg:mt-0">
                     <p>{paper.description}</p>
                     <p>{paper.finding}</p>
-                    <div className="flex flex-wrap gap-x-6 gap-y-3 pt-1">
-                      <a className="editorial-link" href={paper.links.manuscript}>Read paper</a>
-                      <a className="editorial-link" href={paper.links.github}>GitHub</a>
-                      <a className="editorial-link" href={paper.links.supplement.href}>{paper.links.supplement.label}</a>
-                    </div>
                   </div>
+                </details>
+                <div className="link-line">
+                  <a href={paper.links.manuscript}>Paper</a>
+                  <a href={paper.links.github}>GitHub</a>
+                  <a href={paper.links.supplement.href}>{paper.links.supplement.label}</a>
                 </div>
-              </article>
-            ))}
-            {manuscripts.map((paper, index) => {
-              const open = openIndex === index
-              return (
-                <article key={paper.title} className="border-t border-rule">
-                  <h4>
-                    <button
-                      type="button"
-                      aria-expanded={open}
-                      onClick={() => setOpenIndex(open ? null : index)}
-                      className="grid w-full grid-cols-[1fr_auto] gap-x-4 gap-y-2 py-5 text-left sm:grid-cols-[4rem_1fr_auto] sm:gap-x-6"
-                    >
-                      <span className="col-span-2 font-mono text-xs text-paper-dim sm:col-span-1 sm:pt-1">{paper.year}</span>
-                      <span>
-                        <span className="block font-semibold leading-snug text-paper sm:text-lg">{paper.title}</span>
-                        <span className="mt-2 block text-sm font-normal text-signal-bright">{paper.status}</span>
-                      </span>
-                      <span className="font-mono text-signal-bright" aria-hidden="true">{open ? "−" : "+"}</span>
-                    </button>
-                  </h4>
-                  <AnimatePresence initial={false}>
-                    {open && (
-                      <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
-                        <div className="mb-5 max-w-3xl space-y-2 border-l border-signal pl-4 text-sm leading-6 text-paper-dim sm:ml-[5.5rem]">
-                          <p className="text-paper">{paper.authors}</p>
-                          <p>{paper.detail}</p>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </article>
-              )
-            })}
-          </div>
-          <h3 className="mono-label mb-4 mt-10 text-signal-bright">Presentations</h3>
-          <div className="border-b border-rule">
-            {presentations.map((presentation) => (
-              <article key={presentation.title} className="grid gap-4 border-t border-rule py-5 md:grid-cols-2 md:gap-10">
-                <h4 className="font-semibold leading-snug text-paper">{presentation.title}</h4>
-                <ul className="space-y-4 text-sm leading-6 text-paper-dim">
-                  {presentation.appearances.map((appearance) => (
-                    <li key={appearance.kind}>
-                      <span className="block text-paper">{appearance.kind} · {appearance.date}</span>
-                      {appearance.venue}
-                      {"link" in appearance && appearance.link && <div><a href={appearance.link.href} className="editorial-link mt-2">{appearance.link.label}</a></div>}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-        </FadeIn>
+              </div>
+            </article>
+          ))}
+          {manuscripts.map((paper) => (
+            <article key={paper.title} className="citation">
+              <p className="citation-date">{paper.year}</p>
+              <div>
+                <h4>{paper.title}</h4>
+                <p className="authors">{paper.authors}</p>
+                <details className="evidence-detail">
+                  <summary>{paper.status}</summary>
+                  <div>
+                    <p>{paper.detail}</p>
+                  </div>
+                </details>
+              </div>
+            </article>
+          ))}
+        </div>
+        <h3 className="subheading spaced">Talks and posters</h3>
+        {presentations.map((item) => (
+          <article key={item.title} className="appearance">
+            <h4>{item.title}</h4>
+            <ul>
+              {item.appearances.map((appearance) => (
+                <li key={appearance.kind}>
+                  <p className="caption">
+                    {appearance.kind} · {appearance.date}
+                  </p>
+                  <p>{appearance.venue}</p>
+                  {"link" in appearance && appearance.link && (
+                    <a href={appearance.link.href}>{appearance.link.label}</a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
       </div>
     </section>
   )

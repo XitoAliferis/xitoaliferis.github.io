@@ -1,9 +1,8 @@
 "use client"
 
 import { useState } from "react"
-import { FadeIn, StaggerChildren, staggerItem } from "@/components/motion"
-import { motion } from "framer-motion"
-import { SectionHeading } from "@/components/section-heading"
+import { ProjectEvidence } from "./project-evidence"
+import styles from "./projects.module.css"
 
 type ProjectType = "Research" | "Hackathon" | "Self-Directed" | "Academic"
 type LinkName = "github" | "demo" | "live" | "devpost" | "documentation" | "manuscript"
@@ -67,70 +66,79 @@ const projects: Project[] = [
 ]
 
 const filters: Array<"All" | ProjectType> = ["All", "Research", "Self-Directed", "Hackathon", "Academic"]
-const labels: Record<LinkName, string> = { github: "GitHub", demo: "Demo", live: "Live", devpost: "Devpost", documentation: "Docs", manuscript: "Paper" }
+const labels: Record<LinkName, string> = {
+  github: "GitHub",
+  demo: "Demo",
+  live: "Live site",
+  devpost: "Devpost",
+  documentation: "Documentation",
+  manuscript: "Paper",
+}
 
 export function Projects() {
   const [filter, setFilter] = useState<(typeof filters)[number]>("All")
-  const [showAll, setShowAll] = useState(false)
-  const [expandedProject, setExpandedProject] = useState<string | null>(null)
-  const filtered = projects.filter((project) => filter === "All" || project.type === filter || (filter === "Academic" && project.courseCode))
-  const visible = showAll ? filtered : filtered.slice(0, 4)
+  const filtered = projects.filter(
+    (project) => filter === "All" || project.type === filter || (filter === "Academic" && project.courseCode),
+  )
+
   return (
-    <section id="projects" className="chapter">
+    <section id="projects" className="chapter" aria-labelledby="projects-title">
       <div className="fieldbook-shell">
-        <FadeIn>
-          <SectionHeading index="07" label="Projects" title="Research and software projects" />
-        </FadeIn>
-        <FadeIn delay={0.06}>
-          <div className="mb-8 flex flex-wrap gap-x-7 gap-y-4 border-y border-rule py-4" aria-label="Filter projects">
+        <h2 id="projects-title" className="chapter-title">
+          Projects and evidence
+        </h2>
+        <ProjectEvidence />
+        <details className={styles.archive}>
+          <summary>Browse all {projects.length} projects</summary>
+          <div className={styles.filters} role="group" aria-label="Filter project archive">
             {filters.map((choice) => (
-              <button key={choice} type="button" aria-pressed={filter === choice} onClick={() => { setFilter(choice); setShowAll(false); setExpandedProject(null) }} className={`font-mono text-[0.68rem] uppercase tracking-[0.17em] transition-colors ${filter === choice ? "text-signal-bright" : "text-paper-dim hover:text-paper"}`}>
-                {filter === choice && <span className="mr-2 text-signal">/</span>}{choice}
+              <button
+                type="button"
+                key={choice}
+                aria-pressed={filter === choice}
+                onClick={() => setFilter(choice)}
+              >
+                {choice}
               </button>
             ))}
           </div>
-        </FadeIn>
-        <StaggerChildren className="grid lg:grid-cols-2 lg:gap-x-8" staggerDelay={0.06}>
-          {visible.map((project, index) => {
-            const expanded = expandedProject === project.title
-            const spansRow = visible.length % 2 === 1 && index === visible.length - 1
-            return (
-            <motion.article
-              key={project.title}
-              variants={staggerItem}
-              className={`border-t border-rule bg-graphite py-6 sm:pr-5 ${project.image ? "grid grid-cols-[5.75rem_minmax(0,1fr)] gap-4 sm:grid-cols-[8.5rem_minmax(0,1fr)] sm:gap-6" : ""} ${spansRow ? "lg:col-span-2 lg:max-w-[62rem]" : ""}`}
-            >
-              {project.image && (
-                <figure className="h-[4.8rem] w-[5.75rem] overflow-hidden border border-rule bg-graphite-soft sm:h-[6.7rem] sm:w-[8.5rem]">
-                  <img src={project.image} alt={`${project.title} project capture`} className="h-full w-full object-contain" />
-                </figure>
-              )}
-              <div className="min-w-0">
-                <div className="mb-2 flex justify-between gap-3 font-mono text-[0.6rem] uppercase tracking-[0.15em]">
-                  <span className="text-signal-bright">{project.courseCode ?? project.type}</span><span className="text-paper-dim">{project.year}</span>
+          <div className={styles.archiveList}>
+            {filtered.map((project) => (
+              <article key={project.title} className={styles.archiveProject}>
+                <div className={styles.projectTop}>
+                  <h3>{project.title}</h3>
+                  <span>{project.year}</span>
                 </div>
-                <h3 className="text-lg font-semibold leading-tight tracking-[-0.045em] text-paper">{project.title}</h3>
-                {project.context && <p className="mt-2 font-mono text-[0.59rem] uppercase tracking-[0.12em] text-paper-dim">{project.context}</p>}
-                {project.recognition && <p className="mt-2 font-mono text-[0.6rem] uppercase leading-5 tracking-[0.13em] text-signal-bright">{project.recognition}</p>}
-                <p className={`mt-3 text-sm leading-6 text-paper-dim ${expanded ? "" : "line-clamp-2"}`}>{project.description}</p>
-                <p className="mt-3 hidden font-mono text-[0.58rem] uppercase leading-5 tracking-[0.11em] text-paper-dim sm:block">{project.tags.join(" / ")}</p>
-                <button type="button" onClick={() => setExpandedProject(expanded ? null : project.title)} aria-expanded={expanded} className="mt-3 font-mono text-[0.58rem] uppercase tracking-[0.15em] text-signal-bright hover:text-paper">
-                  {expanded ? "Less −" : "Details +"}
-                </button>
-                {Object.keys(project.links).length > 0 && <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3">
-                  {(Object.entries(project.links) as Array<[LinkName, string]>).map(([name, href]) => (
-                    <a key={name} href={href} target="_blank" rel="noopener noreferrer" className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-paper-dim transition-colors hover:text-signal-bright">{labels[name]} <span className="text-signal">-&gt;</span></a>
-                  ))}
-                </div>}
-              </div>
-            </motion.article>
-          )})}
-        </StaggerChildren>
-        {!showAll && filtered.length > 4 && (
-          <div className="mt-10 border-t border-rule pt-6">
-            <button type="button" onClick={() => setShowAll(true)} className="editorial-link">Show all projects <span aria-hidden="true">+</span></button>
+                <p className={styles.context}>
+                  {[project.courseCode, project.context ?? project.type].filter(Boolean).join(" · ")}
+                </p>
+                {project.image && <img className={styles.thumb} src={project.image} alt="" loading="lazy" />}
+                <p className={styles.description}>{project.description}</p>
+                {project.recognition && <p className={styles.recognition}>{project.recognition}</p>}
+                <p className={styles.tags}>{project.tags.join(" · ")}</p>
+                {Object.keys(project.links).length > 0 && (
+                  <div className={styles.sourceLinks}>
+                    {(Object.entries(project.links) as [LinkName, string][]).map(([name, href]) => (
+                      <a
+                        key={name}
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${labels[name]} for ${project.title}`}
+                      >
+                        {labels[name]}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </article>
+            ))}
           </div>
-        )}
+          <p className={styles.toolkit}>
+            My broader toolkit includes C, C#, TypeScript, PyTorch, TensorFlow, React, Next.js, Node.js and
+            MATLAB, along with FPGA development.
+          </p>
+        </details>
       </div>
     </section>
   )

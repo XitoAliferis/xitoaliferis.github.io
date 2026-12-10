@@ -1,0 +1,22 @@
+Southern Ontario campus map
+
+The map shows lakes Huron, Erie and Ontario in their geographic positions. It uses Natural Earth’s public-domain 1:10 million Lakes data. North is up. The grid has a spacing of one half degree.
+
+Natural Earth Lakes
+https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-lakes/
+Public-domain terms
+https://www.naturalearthdata.com/about/terms-of-use/
+Geometry source
+https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_lakes.geojson
+
+The 1680 × 980 map uses Web Mercator (EPSG:3857). Its WGS84 bounds are 82.86° W, 78.86° W, 42.364659° N and 44.065° N.
+Western University, London: 43.009644° N, 81.273777° W. https://www.wikidata.org/wiki/Q1144262
+University of Waterloo: 43.468889° N, 80.540000° W. https://www.wikidata.org/wiki/Q1049470
+The markers represent campus locations.
+
+Davis Centre photograph
+
+Davis Centre (University of Waterloo) - Waterloo, ON. Photograph by JFVoll, June 20, 2025, via Wikimedia Commons. CC BY-SA 4.0. This is the 1280-pixel rendition in the photographer’s original framing.
+https://commons.wikimedia.org/wiki/File:Davis_Centre_(University_of_Waterloo)_-_Waterloo,_ON.jpg
+https://commons.wikimedia.org/wiki/User:JFVoll
+https://creativecommons.org/licenses/by-sa/4.0/

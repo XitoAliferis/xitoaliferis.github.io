@@ -1,29 +1,26 @@
-import type React from "react"
 import type { Metadata } from "next"
-import { JetBrains_Mono, Space_Grotesk } from "next/font/google"
+import type { ReactNode } from "react"
 import "./globals.css"
 
-const sans = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-interface",
-})
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-code",
-})
+const description =
+  "Xristopher Aliferis studies natural language processing in the thesis-based Computer Science MMath at Waterloo. Papers, software, teaching and engineering experience."
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://xitoaliferis.github.io"),
   title: "Xristopher Aliferis | Computer Science at Waterloo",
-  description:
-    "Xristopher Aliferis is a computer science MMath student at the University of Waterloo studying how AI can explain community rules and respond to changing user preferences. Explore his coursework, teaching, and research.",
+  description,
+  openGraph: {
+    title: "Xristopher Aliferis",
+    description,
+    type: "website",
+    url: "/",
+  },
   icons: { icon: "/favicon.ico" },
 }
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable} dark scroll-smooth`}>
+    <html lang="en">
       <body>{children}</body>
     </html>
   )

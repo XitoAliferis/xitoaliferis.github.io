@@ -1,29 +1,30 @@
-import { Hero } from "@/components/hero"
-import { About } from "@/components/about"
-import { Research } from "@/components/research"
-import { Publications } from "@/components/publications"
-import { Experience } from "@/components/experience"
+import { FeaturedWork } from "@/components/featured-work"
 import { Awards } from "@/components/awards"
-import { Navigation } from "@/components/navigation"
-import { Projects } from "@/components/projects"
 import { Education } from "@/components/education"
 import { Footer } from "@/components/footer"
-import { BackToTop } from "@/components/back-to-top"
+import { Hero } from "@/components/hero"
+import { Navigation } from "@/components/navigation"
+import { Projects } from "@/components/projects"
+import { Publications } from "@/components/publications"
+import { Research } from "@/components/research"
 
 export default function Home() {
   return (
-    <main className="min-h-screen overflow-x-hidden">
+    <>
+      <a className="skip-nav" href="#main">
+        Skip to content
+      </a>
       <Navigation />
-      <Hero />
-      <About />
-      <Education />
-      <Publications />
-      <Research />
-      <Experience />
-      <Awards />
-      <Projects />
+      <main id="main" tabIndex={-1}>
+        <Hero />
+        <FeaturedWork />
+        <Education />
+        <Projects />
+        <Publications />
+        <Research />
+        <Awards />
+      </main>
       <Footer />
-      <BackToTop />
-    </main>
+    </>
   )
 }

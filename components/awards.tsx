@@ -1,10 +1,3 @@
-"use client"
-
-import { useState } from "react"
-import { AnimatePresence, motion } from "framer-motion"
-import { FadeIn } from "@/components/motion"
-import { SectionHeading } from "@/components/section-heading"
-
 const featured = {
   title: "David R. Cheriton Graduate Scholarship in Computer Science",
   organization: "University of Waterloo",
@@ -86,76 +79,60 @@ const additional = [
   },
 ]
 
-function SourceLink({ href, label }: { href: string; label: string }) {
-  return <a href={href} className="text-sm text-paper underline decoration-signal underline-offset-4 hover:text-signal-bright">{label}</a>
-}
-
 export function Awards() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null)
   return (
-    <section id="awards" className="chapter">
+    <section id="awards" className="chapter" aria-labelledby="awards-title">
       <div className="fieldbook-shell">
-        <FadeIn>
-          <SectionHeading index="06" label="Honors" title="Recognition and support" />
-        </FadeIn>
-        <FadeIn delay={0.08} className="grid gap-5 lg:grid-cols-[1.05fr_.95fr]">
-          <article className="relative overflow-hidden border border-signal/60 bg-signal/5 p-6 sm:p-8">
-            <p className="mono-label text-signal-bright">Graduate scholarship</p>
-            <h3 className="mt-6 text-[clamp(1.45rem,2.5vw,2rem)] font-semibold leading-tight tracking-[-0.055em] text-paper">{featured.title}</h3>
-            <p className="mt-3 font-mono text-[0.67rem] uppercase tracking-[0.17em] text-signal-bright">{featured.organization} / {featured.year} award</p>
-            <p className="mt-6 text-xl font-semibold text-paper">{featured.amount}</p>
-            <p className="mt-2 text-sm leading-7 text-paper-dim sm:text-base">{featured.description}</p>
-            <p className="mt-4"><SourceLink {...featured.source} /></p>
-            <div className="absolute bottom-0 right-0 h-px w-36 bg-signal" />
-          </article>
-          <div className="border border-rule bg-graphite-soft p-6 sm:p-8">
-            <p className="mono-label text-signal-bright">NSERC Undergraduate Student Research Awards</p>
-            <div className="mt-5 space-y-5">
-              {researchFunding.map((award) => (
-                <article key={award.year} className="border-t border-rule pt-5">
-                  <div className="flex justify-between gap-4">
-                    <h3 className="text-sm font-semibold text-paper">{award.title}</h3>
-                    <span className="font-mono text-[0.68rem] text-signal-bright">{award.year}</span>
-                  </div>
-                  <p className="mt-2 text-sm font-medium text-paper">{award.total} in summer support</p>
-                  <p className="mt-1 text-sm leading-6 text-paper-dim">{award.description}</p>
-                  <p className="mt-2"><SourceLink href={award.record} label={`${award.year} NSERC award record`} /></p>
-                </article>
-              ))}
-            </div>
+        <h2 className="chapter-title" id="awards-title">
+          Recognition and support
+        </h2>
+        <div className="award-record">
+          <span className="citation-date">{featured.year}</span>
+          <div>
+            <h3>{featured.title}</h3>
+            <p>{featured.description}</p>
+            <a href={featured.source.href}>{featured.source.label}</a>
           </div>
-        </FadeIn>
-        <FadeIn delay={0.13} className="mt-5 border-b border-rule">
-          <p className="mono-label border-t border-rule py-5 text-signal-bright">Competitions and academic honors</p>
-          {additional.map((award, index) => {
-            const open = openIndex === index
-            return (
-              <article key={award.title} className="border-t border-rule">
-                <button type="button" onClick={() => setOpenIndex(open ? null : index)} aria-expanded={open} className="grid w-full grid-cols-[1fr_auto] gap-x-4 gap-y-2 py-5 text-left md:grid-cols-[minmax(0,1fr)_minmax(0,.75fr)_7rem_1rem] md:items-center md:gap-5">
-                  <span className="font-medium text-paper">
-                    {award.title}
-                    {award.value && <span className="mt-1 block text-sm font-normal text-paper-dim">{award.value}</span>}
-                  </span>
-                  <span className="col-start-1 text-sm text-paper-dim md:col-start-auto">{award.organization}</span>
-                  <span className="col-start-1 font-mono text-[0.67rem] uppercase tracking-[0.15em] text-signal-bright md:col-start-auto">{award.year}</span>
-                  <span className="col-start-2 row-start-1 font-mono text-signal-bright md:col-start-auto md:row-start-auto md:text-right" aria-hidden="true">{open ? "−" : "+"}</span>
-                </button>
-                <AnimatePresence initial={false}>
-                  {open && (
-                    <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
-                      <div className="mb-5 max-w-3xl border-l border-signal pl-4 text-sm leading-7 text-paper-dim">
-                        <p>{award.description}</p>
-                        <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
-                          {award.links.map((link) => <li key={link.href}><SourceLink {...link} /></li>)}
-                        </ul>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </article>
-            )
-          })}
-        </FadeIn>
+          <strong>{featured.amount}</strong>
+        </div>
+        {researchFunding.map((award) => (
+          <div className="award-record" key={award.year}>
+            <span className="citation-date">{award.year}</span>
+            <div>
+              <h3>NSERC Undergraduate Student Research Award</h3>
+              <details className="evidence-detail">
+                <summary>{award.title}</summary>
+                <div>
+                  <p>{award.description}</p>
+                  <a href={award.record}>NSERC award record</a>
+                </div>
+              </details>
+            </div>
+            <strong>{award.total}</strong>
+          </div>
+        ))}
+        {additional.map((award) => (
+          <div className="award-record" key={award.title}>
+            <span className="citation-date">{award.year}</span>
+            <div>
+              <h3>{award.title}</h3>
+              <details className="evidence-detail">
+                <summary>{award.organization}</summary>
+                <div>
+                  <p>{award.description}</p>
+                  <div className="link-line">
+                    {award.links.map((link) => (
+                      <a key={link.href} href={link.href}>
+                        {link.label}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </details>
+            </div>
+            {award.value && <strong>{award.value}</strong>}
+          </div>
+        ))}
       </div>
     </section>
   )

@@ -1,9 +1,3 @@
-"use client"
-
-import { FadeIn, StaggerChildren, staggerItem } from "@/components/motion"
-import { motion } from "framer-motion"
-import { SectionHeading } from "@/components/section-heading"
-
 const researchQuestions = [
   {
     code: "Community norms",
@@ -27,33 +21,49 @@ const researchQuestions = [
 
 export function Research() {
   return (
-    <section id="research-proposal" className="chapter">
+    <section className="chapter thesis" id="research-proposal" aria-labelledby="thesis-title">
       <div className="fieldbook-shell">
-        <FadeIn>
-          <SectionHeading
-            index="04"
-            label="Master’s thesis proposal"
-            title={<span className="block text-balance">AI for Safer Online Communities as User Needs Change Over Time</span>}
-          >
-            <p>My goal is to help people understand moderation decisions and avoid accidental rule violations. I’m proposing three studies of how community rules and individual preferences shape the explanations people need.</p>
-          </SectionHeading>
-        </FadeIn>
-        <StaggerChildren className="grid gap-px bg-rule md:grid-cols-3" staggerDelay={0.08}>
-          {researchQuestions.map((question) => (
-            <motion.article key={question.code} variants={staggerItem} className="bg-graphite px-6 py-7">
-              <p className="mb-4 font-mono text-[0.66rem] uppercase tracking-[0.18em] text-signal-bright">{question.code}</p>
-              <h3 className="text-xl font-semibold tracking-[-0.045em] text-paper">{question.title}</h3>
-              <p className="mt-4 text-sm leading-7 text-paper-dim">{question.description}</p>
-              <p className="mt-3 text-sm leading-7 text-paper-dim">{question.evaluation}</p>
-            </motion.article>
-          ))}
-        </StaggerChildren>
-        <FadeIn className="mt-8 border-t border-rule pt-6">
-          <h3 className="text-xl font-semibold tracking-tight text-paper">Earlier experiments in community modelling</h3>
-          <p className="mt-3 max-w-prose text-sm leading-7 text-paper-dim">
-            For a revision of an existing model of online communities, I added a baseline that combined BERT text embeddings with Node2Vec graph embeddings. I repeated the downstream evaluations with five random seeds and kept the pretrained graph model fixed.
-          </p>
-        </FadeIn>
+        <p className="caption">Current thesis proposal</p>
+        <h2 className="chapter-title" id="thesis-title">
+          AI for Safer Online Communities as User Needs Change Over Time
+        </h2>
+        <div className="thesis-layout">
+          <div className="thesis-intro">
+            <p>
+              I’m interested in what a language model should remember when a user changes their mind. A
+              request for shorter replies might last a week or become a standing preference.
+            </p>
+            <p>
+              With Professor Robin Cohen at Waterloo, I’m proposing three studies of how individual
+              preferences and community rules shape the explanations people need.
+            </p>
+          </div>
+          <div className="proposal-questions">
+            {researchQuestions.map((question) => (
+              <details className="proposal-detail" key={question.title}>
+                <summary>{question.title}</summary>
+                <p>{question.description}</p>
+                <p>{question.evaluation}</p>
+              </details>
+            ))}
+            <details className="proposal-detail">
+              <summary>Earlier community modelling experiments</summary>
+              <p>
+                I added a baseline that combined BERT text embeddings with Node2Vec graph embeddings. I
+                repeated the downstream evaluations across five random seeds while holding the pretrained
+                graph model fixed.
+              </p>
+            </details>
+            <details className="proposal-detail">
+              <summary>Research training</summary>
+              <p>
+                I participate in the NSERC CREATE Responsible Artificial Intelligence seminar series through
+                Toronto Metropolitan University. I completed the TCPS 2 research ethics course in October
+                2026.
+              </p>
+            </details>
+          </div>
+        </div>
       </div>
     </section>
   )
