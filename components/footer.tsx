@@ -8,12 +8,7 @@ export function Footer() {
             xaliferi@uwaterloo.ca
           </a>
         </div>
-        <nav aria-label="Contact and profiles">
-          <a href="/Xristopher_Aliferis_Resume.pdf">Download CV</a>
-          <a href="https://github.com/XitoAliferis">GitHub</a>
-          <a href="https://www.linkedin.com/in/xristopher-aliferis/">LinkedIn</a>
-          <a href="#home">Back to the map ↑</a>
-        </nav>
+        <a href="#home">Back to the map ↑</a>
       </div>
     </footer>
   )

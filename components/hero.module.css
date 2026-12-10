@@ -174,10 +174,22 @@
     -1px 0 2px var(--map-paper);
 }
 .place strong {
+  display: flex;
+  align-items: center;
+  gap: 0.24em;
   font-size: clamp(18px, 2.25vw, 33px);
   line-height: 1.05;
   letter-spacing: -0.045em;
   font-weight: 650;
+}
+.london .place strong {
+  justify-content: flex-end;
+}
+.shield {
+  display: block;
+  width: auto;
+  height: 0.96em;
+  flex: none;
 }
 .place > span {
   font-size: clamp(12px, 1.12vw, 16px);
@@ -231,6 +243,7 @@
   line-height: 1.4;
 }
 .degree {
+  margin-top: 12px;
   padding-left: 12px;
   border-left: 1px solid #9aa8ab;
 }
@@ -283,6 +296,12 @@
     padding: 11px 0 0;
     border-left: 0;
     border-top: 1px solid #a5b0ae;
+  }
+}
+@media (min-width: 801px) {
+  .nameplate h1 {
+    max-inline-size: 10ch;
+    font-size: clamp(48px, 5.5vw, 77px);
   }
 }
 @media (max-width: 800px) {
@@ -369,6 +388,9 @@
     flex-direction: column-reverse;
     gap: 3px;
     text-align: center;
+  }
+  .waterloo .place strong {
+    justify-content: center;
   }
   .place {
     gap: 1px;

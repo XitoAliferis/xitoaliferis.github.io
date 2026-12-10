@@ -9,9 +9,7 @@ export type StudyWorkPeriod = {
   organization: string
   start: YearMonth
   end?: YearMonth
-  summary: string
   details: string[]
-  tools?: string[]
 }
 
 export const studyWorkPeriods: StudyWorkPeriod[] = [
@@ -23,9 +21,8 @@ export const studyWorkPeriods: StudyWorkPeriod[] = [
     organization: "College of Engineering",
     start: [2021, 9],
     end: [2022, 5],
-    summary: "I studied computer engineering for my first year before transferring to Western.",
     details: [
-      "I transferred with a 3.95/4.0 GPA. I earned a place on the Dean’s List and the Provost’s Honor Roll both terms, and on the President’s Honor Roll in fall 2021.",
+      "I studied computer engineering for a year before transferring to Western with a 3.95/4.0 GPA. I made the Dean’s List and the Provost’s Honor Roll both terms, and the President’s Honor Roll in fall 2021.",
     ],
   },
   {
@@ -36,9 +33,9 @@ export const studyWorkPeriods: StudyWorkPeriod[] = [
     organization: "Department of Electrical and Computer Engineering",
     start: [2022, 9],
     end: [2026, 6],
-    summary: "I earned a Bachelor of Engineering Science in Software Engineering with Distinction.",
     details: [
-      "I graduated in June 2026 with a 90.11% average and made the Dean’s Honor List in all four years. My coursework included artificial intelligence, human–computer interface design, algorithms and data structures, and microprocessors.",
+      "I graduated with Distinction in Software Engineering (Bachelor of Engineering Science), with a 90.11% average. I made the Dean’s Honor List all four years.",
+      "My courses included artificial intelligence, human–computer interface design, algorithms and data structures, and microprocessors.",
     ],
   },
   {
@@ -48,9 +45,10 @@ export const studyWorkPeriods: StudyWorkPeriod[] = [
     title: "University of Waterloo",
     organization: "David R. Cheriton School of Computer Science",
     start: [2026, 9],
-    summary:
-      "I’m pursuing a thesis-based Master of Mathematics in Computer Science under Professor Robin Cohen’s supervision.",
-    details: ["I study full time and expect to finish in August 2028."],
+    details: [
+      "I’m pursuing a full-time, thesis-based Master of Mathematics in Computer Science with Professor Robin Cohen. I expect to finish in August 2028.",
+      "I attend the NSERC CREATE Responsible AI seminars through Toronto Metropolitan University and completed TCPS 2 research ethics training in October 2026.",
+    ],
   },
   {
     id: "bdo",
@@ -60,11 +58,9 @@ export const studyWorkPeriods: StudyWorkPeriod[] = [
     organization: "BDO Lixar",
     start: [2022, 6],
     end: [2022, 9],
-    summary: "I prepared CSV and JSON data for machine-learning and text-analysis tasks.",
     details: [
-      "I used NLTK to split text into tokens and stem words, then built TF-IDF features and visualized word frequencies.",
+      "I prepared CSV and JSON data for machine learning and text analysis in Python. I used NLTK to tokenize and stem text, then built TF-IDF features with scikit-learn and visualized word frequencies.",
     ],
-    tools: ["Python", "NLTK", "Scikit-learn", "TF-IDF"],
   },
   {
     id: "med-eng",
@@ -74,11 +70,9 @@ export const studyWorkPeriods: StudyWorkPeriod[] = [
     organization: "Med-Eng",
     start: [2023, 5],
     end: [2023, 8],
-    summary: "I built Windows and Android tools for device setup and synchronized recording.",
     details: [
-      "The C# Windows application used scrcpy and ADB to configure devices and stream video. The Kotlin companion app transferred live audio for synchronized playback.",
+      "I built a C# Windows application that used scrcpy and ADB to configure Android devices and stream video. My Kotlin companion app transferred live audio for synchronized playback.",
     ],
-    tools: ["C#", "Kotlin", "Android", "ADB"],
   },
   {
     id: "1valet",
@@ -88,11 +82,9 @@ export const studyWorkPeriods: StudyWorkPeriod[] = [
     organization: "1VALET",
     start: [2024, 5],
     end: [2024, 8],
-    summary: "I connected 1VALET’s smart-building notifications to Alexa.",
     details: [
-      "I integrated an Alexa Skill with the C#/.NET backend so a delivery or a visitor at the door could trigger a notification through Alexa.",
+      "I connected the smart-building backend to an Alexa Skill so a delivery or a visitor at the door could trigger a notification. I worked with C#/.NET, the Alexa SDK and REST APIs.",
     ],
-    tools: ["C#", ".NET", "Alexa SDK", "REST APIs"],
   },
   {
     id: "motech",
@@ -102,14 +94,11 @@ export const studyWorkPeriods: StudyWorkPeriod[] = [
     organization: "MoTech Group, Western University · Dr. Yili Tang",
     start: [2025, 5],
     end: [2025, 8],
-    summary:
-      "I processed about four million wheel-profile detector readings for our team’s first-place entry in the INFORMS RAS Problem Solving Competition.",
     details: [
-      "I grouped readings by wheel installation so that a replacement wheel started a new history. I combined wheel measurements with impact, truck hunting, and mileage records to build monthly features.",
-      "I benchmarked models for wheel failure prediction. We evaluated tree models on records collected after the training period.",
-      "In follow-up work for the manuscript, I ran TreeSHAP and masked groups of features to test which inputs a five-class XGBoost model relied on. The analysis covered 344 features and 54,146 validation records.",
+      "I processed about four million wheel-profile detector readings in Python using pandas and NumPy. I grouped readings by wheel installation so each replacement wheel started a new history.",
+      "I combined wheel measurements with impact, truck hunting and mileage records to build monthly features. I benchmarked wheel-failure prediction models, evaluating tree models on records collected after training.",
+      "For the manuscript, I ran TreeSHAP and masked groups of features to test which inputs a five-class XGBoost model relied on. I analysed 344 features across 54,146 validation records.",
     ],
-    tools: ["Python", "XGBoost", "TreeSHAP", "pandas", "NumPy"],
   },
   {
     id: "vision",
@@ -119,13 +108,10 @@ export const studyWorkPeriods: StudyWorkPeriod[] = [
     organization: "Western University · Dr. Roy Eagleson",
     start: [2026, 5],
     end: [2026, 8],
-    summary: "I built a spiking network in fixed-point VHDL to detect motion in eight directions.",
     details: [
-      "The 640-neuron network passed all 484 controlled simulation trials, covering stationary inputs and movements of one cell. Logan Hersen and I coauthored the poster on this work.",
-      "I checked a separate Kria KV260 FPGA prototype against Python and GHDL reference outputs on 150 traffic frames.",
-      "For a parallel project, I used Python, OpenCV, and COLMAP to reconstruct a 3D head mesh from photographs taken at different angles.",
+      "I built a 640-neuron network in fixed-point VHDL to detect motion in eight directions. It passed all 484 controlled simulation trials with stationary inputs and movements of one cell. Logan Hersen and I coauthored the poster.",
+      "I checked a separate Kria KV260 FPGA prototype against Python and GHDL reference outputs on 150 traffic frames. In parallel, I used Python, OpenCV and COLMAP to reconstruct a 3D head mesh from photographs taken at different angles.",
     ],
-    tools: ["VHDL", "GHDL", "Kria KV260", "Python", "OpenCV", "COLMAP"],
   },
   {
     id: "cs251",
@@ -135,9 +121,8 @@ export const studyWorkPeriods: StudyWorkPeriod[] = [
     organization: "David R. Cheriton School of Computer Science, University of Waterloo",
     start: [2026, 9],
     end: [2026, 12],
-    summary: "I mark assignments and exams for Computer Organization and Design.",
     details: [
-      "My duties for this 150-student course include marking six assignments and marking and proctoring the midterm and final exams.",
+      "For the 150-student Computer Organization and Design course, I help mark six assignments, the midterm and the final. I also proctor both exams.",
     ],
   },
 ]

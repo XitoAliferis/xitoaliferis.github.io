@@ -5,7 +5,7 @@ import { ProjectEvidence } from "./project-evidence"
 import styles from "./projects.module.css"
 
 type ProjectType = "Research" | "Hackathon" | "Self-Directed" | "Academic"
-type LinkName = "github" | "demo" | "live" | "devpost" | "documentation" | "manuscript"
+type LinkName = "source" | "github" | "demo" | "live" | "devpost" | "documentation" | "manuscript"
 interface Project {
   title: string
   description: string
@@ -37,7 +37,7 @@ const projects: Project[] = [
     title: "Roominate",
     description: "Our Godot prototype turns completed tasks into progress on a virtual home. I integrated the AI assistants that break goals into smaller tasks and built the task-management logic and pop-up interface.",
     tags: ["Godot", "AI", "Gamification", "ASI:One", "Claude"], image: "/roominate.png", year: 2025, type: "Hackathon", context: "Cal Hacks 12.0", recognition: "MLH - Best .Tech Domain Name",
-    links: { github: "https://github.com/XitoAliferis/calhacks12", demo: "https://www.youtube.com/watch?v=0LMzgVUCBIg", devpost: "https://devpost.com/software/roominate-vp1aqu" },
+    links: { source: "https://github.com/XitoAliferis/calhacks12/blob/main/scripts/task_creation.gd", github: "https://github.com/XitoAliferis/calhacks12", demo: "https://www.youtube.com/watch?v=0LMzgVUCBIg", devpost: "https://devpost.com/software/roominate-vp1aqu" },
   },
   {
     title: "LinkU",
@@ -52,21 +52,22 @@ const projects: Project[] = [
     links: { github: "https://github.com/ckurland-uwo/wevotelive", live: "https://wevotelive.azurestudios.ca/", documentation: "https://drive.google.com/file/d/179d_QhnWB-lMiRglxjdEe4TMGukLz5bj/view?usp=sharing" },
   },
   {
-    title: "TradeWise", description: "A stock-analysis prototype that combines sentiment scores and technical indicators to explore price forecasts.", tags: ["Python", "TensorFlow", "Keras", "TextBlob"], image: "/tradewise.png", year: 2024, type: "Self-Directed", links: { github: "https://github.com/XitoAliferis/TradeWise" },
+    title: "TradeWise", description: "A stock-analysis prototype that combines sentiment scores and technical indicators to explore price forecasts.", tags: ["Python", "TensorFlow", "Keras", "TextBlob"], image: "/tradewise.png", year: 2024, type: "Self-Directed", links: { source: "https://github.com/XitoAliferis/TradeWise/blob/main/scripts/analyseStock.py", github: "https://github.com/XitoAliferis/TradeWise" },
   },
   {
-    title: "ToDo", description: "A full-stack reminders and productivity web app supporting offline mode and cross-device synchronization via Firebase and PostgreSQL.", tags: ["React", "Node.js", "Firebase", "PostgreSQL", "TailwindCSS"], image: "/todo.png", year: 2024, type: "Self-Directed", links: { github: "https://github.com/XitoAliferis/ToDo", live: "https://to-do-ashen-xi.vercel.app/" },
+    title: "ToDo", description: "A full-stack reminders and productivity web app supporting offline mode and cross-device synchronization via Firebase and PostgreSQL.", tags: ["React", "Node.js", "Firebase", "PostgreSQL", "TailwindCSS"], image: "/todo.png", year: 2024, type: "Self-Directed", links: { source: "https://github.com/XitoAliferis/ToDo/blob/main/client/src/Components/Reminders/Reminders.jsx", github: "https://github.com/XitoAliferis/ToDo", live: "https://to-do-ashen-xi.vercel.app/" },
   },
   {
     title: "Inhaler Solution", description: "An assistive add-on device for inhalers designed for visually impaired users, integrating LED and audio feedback with a built-in puff counter.", tags: ["C++", "Embedded Systems", "Assistive Tech"], image: "/inhaler.jpg", year: 2023, type: "Academic", links: { github: "https://github.com/XitoAliferis/InahlerSolution", demo: "https://drive.google.com/file/d/1QZGND_idemANXYgP3tZE0WLQwf9iRZbP/view?usp=sharing", documentation: "https://drive.google.com/file/d/1_QP0OgfT0sJAOsP4bLkQQ1aB4gBOLZbR/view?usp=sharing" },
   },
   {
-    title: "Test Subject 26", description: "A 3D roguelite game built in Unity, featuring procedural generation, turn-based combat, and a narrative-driven exploration of identity.", tags: ["C#", "Unity", "Game Design", "Procedural Generation"], image: "/testsubject26.png", year: 2022, type: "Academic", links: { github: "https://github.com/XitoAliferis/TestSubject26", demo: "https://www.youtube.com/watch?v=PmzGXjRh3Kw" },
+    title: "Test Subject 26", description: "A 3D roguelite game built in Unity, featuring procedural generation, turn-based combat, and a narrative-driven exploration of identity.", tags: ["C#", "Unity", "Game Design", "Procedural Generation"], image: "/testsubject26.png", year: 2022, type: "Academic", links: { source: "https://github.com/XitoAliferis/TestSubject26/blob/main/Project26/Assets/Combat/Scripts/CombatManager.cs", github: "https://github.com/XitoAliferis/TestSubject26", demo: "https://www.youtube.com/watch?v=PmzGXjRh3Kw" },
   },
 ]
 
 const filters: Array<"All" | ProjectType> = ["All", "Research", "Self-Directed", "Hackathon", "Academic"]
 const labels: Record<LinkName, string> = {
+  source: "Source file",
   github: "GitHub",
   demo: "Demo",
   live: "Live site",
@@ -89,7 +90,7 @@ export function Projects() {
         </h2>
         <ProjectEvidence />
         <details className={styles.archive}>
-          <summary>Browse all {projects.length} projects</summary>
+          <summary>Browse {projects.length} project profiles</summary>
           <div className={styles.filters} role="group" aria-label="Filter project archive">
             {filters.map((choice) => (
               <button

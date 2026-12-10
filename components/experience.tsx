@@ -1,24 +1,31 @@
 "use client"
 
-import { useRef, useState, type CSSProperties } from "react"
+import { useSyncExternalStore, type CSSProperties } from "react"
 import { monthIndex, periodDates, studyWorkPeriods, timelineLanes } from "@/lib/study-work"
 import styles from "./study-work.module.css"
 
 const firstYear = Math.min(...studyWorkPeriods.map(({ start }) => start[0]))
 const firstMonth = monthIndex([firstYear, 1])
 
+function subscribeToHashChange(onChange: () => void) {
+  window.addEventListener("hashchange", onChange)
+  return () => window.removeEventListener("hashchange", onChange)
+}
+
+const getHash = () => window.location.hash
+const getServerHash = () => null
+
 export function StudyWorkTimeline({ asOfYear }: { asOfYear: number }) {
   const lastYear = Math.max(asOfYear, ...studyWorkPeriods.map(({ start, end }) => (end ?? start)[0]))
   const years = Array.from({ length: lastYear - firstYear + 1 }, (_, i) => firstYear + i)
   const chartMonths = years.length * 12
-  const [selectedId, setSelectedId] = useState("waterloo")
-  const selected = studyWorkPeriods.find((period) => period.id === selectedId)!
-  const completeRecord = useRef<HTMLDetailsElement>(null)
+  const hash = useSyncExternalStore(subscribeToHashChange, getHash, getServerHash)
+  const current = studyWorkPeriods.find((period) => hash === `#record-${period.id}`)?.id ?? "waterloo"
 
   return (
     <>
       <p id="timeline-instructions" className={styles.instructions}>
-        Select a period to read its dates and contribution.
+        Select a period to read about my work or studies.
       </p>
       <div
         className={styles.plot}
@@ -46,26 +53,24 @@ export function StudyWorkTimeline({ asOfYear }: { asOfYear: number }) {
                     const start = monthIndex(period.start) - firstMonth
                     const finish = period.end ? monthIndex(period.end) + 1 - firstMonth : chartMonths
                     return (
-                      <button
+                      <a
                         key={period.id}
-                        type="button"
+                        href={`#record-${period.id}`}
                         className={styles.interval}
                         data-at-end={finish === chartMonths || undefined}
                         data-ongoing={!period.end || undefined}
                         aria-label={`${period.label}, ${period.title}, ${periodDates(period)}`}
-                        aria-pressed={period.id === selected.id}
-                        aria-controls="timeline-selection"
+                        aria-current={hash !== null && period.id === current ? "location" : undefined}
                         style={
                           {
                             "--start": `${(100 * start) / chartMonths}%`,
                             "--span": `${(100 * (finish - start)) / chartMonths}%`,
                           } as CSSProperties
                         }
-                        onClick={() => setSelectedId(period.id)}
                       >
                         <span className={styles.intervalLabel}>{period.label}</span>
                         <span className={styles.bar} aria-hidden="true" />
-                      </button>
+                      </a>
                     )
                   })}
               </div>
@@ -73,47 +78,27 @@ export function StudyWorkTimeline({ asOfYear }: { asOfYear: number }) {
           ))}
         </div>
       </div>
-      <div id="timeline-selection" className={styles.selection} aria-live="polite" aria-atomic="true">
-        <p className={styles.dates}>{periodDates(selected)}</p>
-        <div>
-          <h3>{selected.title}</h3>
-          <p className={styles.affiliation}>{selected.organization}</p>
-          <p>{selected.summary}</p>
-        </div>
-        <a
-          className="editorial-link"
-          href={`#record-${selected.id}`}
-          onClick={() => {
-            if (completeRecord.current) completeRecord.current.open = true
-          }}
-        >
-          {selected.lane === "Education" ? "Education details" : "Role details"}
-        </a>
-      </div>
-      <details ref={completeRecord} className={styles.complete}>
-        <summary>All degrees and positions</summary>
-        {timelineLanes.map((lane) => (
-          <section key={lane} aria-label={`${lane} records`} className={styles.recordGroup}>
-            <h3>{lane}</h3>
-            {studyWorkPeriods
-              .filter((period) => period.lane === lane)
-              .map((period) => (
-                <article key={period.id} id={`record-${period.id}`} tabIndex={-1} className={styles.record}>
-                  <p className={styles.dates}>{periodDates(period)}</p>
-                  <div>
-                    <h4>{period.title}</h4>
-                    <p className={styles.affiliation}>{period.organization}</p>
-                    <p>{period.summary}</p>
-                    {period.details.map((detail) => (
-                      <p key={detail}>{detail}</p>
-                    ))}
-                    {period.tools && <p className={styles.tools}>{period.tools.join(", ")}</p>}
-                  </div>
-                </article>
+      <div className={styles.records}>
+        {studyWorkPeriods.map((period) => (
+          <article
+            key={period.id}
+            id={`record-${period.id}`}
+            className={styles.record}
+            data-default={period.id === "waterloo" || undefined}
+            aria-labelledby={`period-${period.id}`}
+            tabIndex={-1}
+          >
+            <p className={styles.dates}>{periodDates(period)}</p>
+            <div>
+              <h3 id={`period-${period.id}`}>{period.title}</h3>
+              <p className={styles.affiliation}>{period.organization}</p>
+              {period.details.map((detail) => (
+                <p key={detail}>{detail}</p>
               ))}
-          </section>
+            </div>
+          </article>
         ))}
-      </details>
+      </div>
     </>
   )
 }

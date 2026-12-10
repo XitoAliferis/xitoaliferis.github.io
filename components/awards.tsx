@@ -3,9 +3,9 @@ const featured = {
   organization: "University of Waterloo",
   year: "2027",
   amount: "CAD $10,000",
-  description: "Waterloo selected me in November 2026, during the first term of my MMath in computer science.",
+  description: "The University of Waterloo selected me in November 2026.",
   source: {
-    label: "Waterloo scholarship details",
+    label: "Waterloo’s scholarship criteria",
     href: "https://uwaterloo.ca/computer-science/current-graduate-students/funding-and-awards/david-r-cheriton-graduate-scholarship",
   },
 }
@@ -15,30 +15,31 @@ const researchFunding = [
     title: "Neuromorphic vision",
     year: "2026",
     total: "CAD $9,856",
-    description: "For my summer research with Dr. Roy Eagleson, NSERC provided $6,000 and my supervisor at Western contributed $3,856.",
+    description: "NSERC contributed $6,000 and Dr. Roy Eagleson at Western contributed $3,856.",
     record: "https://search.open.canada.ca/grants/record/nserc-crsng%2C110_2026_2027_Q2_1952%2Ccurrent",
   },
   {
     title: "Railway predictive maintenance",
     year: "2025",
     total: "CAD $9,632",
-    description: "For my summer with Dr. Yili Tang’s MoTech Group, NSERC provided $6,000 and my supervisor at Western contributed $3,632.",
+    description: "NSERC contributed $6,000 and Dr. Yili Tang at Western contributed $3,632.",
     record: "https://search.open.canada.ca/grants/record/nserc-crsng%2C110_2025_2026_Q2_4110%2Ccurrent",
   },
 ]
 
+const competition = {
+  title: "First place, RAS Problem Solving Competition",
+  organization: "INFORMS Railway Applications Section",
+  year: "Oct 2025",
+  value: "CAD $2,800 (team)",
+  description: "Awarded jointly to Farzan Heidari, Tangjian Wei and me for our work on railway predictive maintenance.",
+  links: [
+    { label: "INFORMS competition results", href: "https://www.informs.org/Recognizing-Excellence/Community-Prizes/Railway-Applications/Rail-Applications-Section-Problem-Solving-Competition" },
+    { label: "First-place certificate (PDF)", href: "/awards/informs-ras-first-place-2025.pdf" },
+  ],
+}
+
 const additional = [
-  {
-    title: "First place, RAS Problem Solving Competition",
-    organization: "INFORMS Railway Applications Section",
-    year: "Oct 2025",
-    value: "Team prize valued at CAD $2,800",
-    description: "Farzan Heidari, Tangjian Wei and I won first place for our work using railway detector data to predict maintenance needs. I presented our results at the INFORMS Annual Meeting in Atlanta.",
-    links: [
-      { label: "INFORMS competition results", href: "https://www.informs.org/Recognizing-Excellence/Community-Prizes/Railway-Applications/Rail-Applications-Section-Problem-Solving-Competition" },
-      { label: "First-place certificate (PDF)", href: "/awards/informs-ras-first-place-2025.pdf" },
-    ],
-  },
   {
     title: "Best .Tech Domain Name",
     organization: "Major League Hacking / Cal Hacks 12.0",
@@ -86,7 +87,7 @@ export function Awards() {
         <h2 className="chapter-title" id="awards-title">
           Recognition and support
         </h2>
-        <div className="award-record">
+        <div className="award-record" id="cheriton-scholarship" tabIndex={-1}>
           <span className="citation-date">{featured.year}</span>
           <div>
             <h3>{featured.title}</h3>
@@ -100,39 +101,47 @@ export function Awards() {
             <span className="citation-date">{award.year}</span>
             <div>
               <h3>NSERC Undergraduate Student Research Award</h3>
-              <details className="evidence-detail">
-                <summary>{award.title}</summary>
-                <div>
-                  <p>{award.description}</p>
-                  <a href={award.record}>NSERC award record</a>
-                </div>
-              </details>
+              <p>{award.title}. {award.description}</p>
+              <a href={award.record}>Public NSERC grant record</a>
             </div>
-            <strong>{award.total}</strong>
+            <strong>{award.total} total</strong>
           </div>
         ))}
-        {additional.map((award) => (
-          <div className="award-record" key={award.title}>
-            <span className="citation-date">{award.year}</span>
-            <div>
-              <h3>{award.title}</h3>
-              <details className="evidence-detail">
-                <summary>{award.organization}</summary>
-                <div>
-                  <p>{award.description}</p>
-                  <div className="link-line">
-                    {award.links.map((link) => (
-                      <a key={link.href} href={link.href}>
-                        {link.label}
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              </details>
-            </div>
-            {award.value && <strong>{award.value}</strong>}
+        <div className="award-record">
+          <span className="citation-date">{competition.year}</span>
+          <div>
+            <h3>{competition.title}</h3>
+            <p className="issuer">{competition.organization}</p>
+            <p>{competition.description}</p>
+            <ul className="link-line">
+              {competition.links.map((link) => (
+                <li key={link.href}><a href={link.href}>{link.label}</a></li>
+              ))}
+            </ul>
           </div>
-        ))}
+          <strong>{competition.value}</strong>
+        </div>
+        <h3 className="subheading honours-heading">Other honours</h3>
+        <div className="honours-list">
+          {additional.map((award) => (
+            <details key={award.title} className="honour">
+              <summary>
+                <span className="citation-date">{award.year}</span>
+                <span className="honour-name">{award.title}</span>
+                {award.value && <span className="honour-value">{award.value}</span>}
+              </summary>
+              <div className="honour-evidence">
+                <p className="issuer">{award.organization}</p>
+                <p>{award.description}</p>
+                <ul className="link-line">
+                  {award.links.map((link) => (
+                    <li key={link.href}><a href={link.href}>{link.label}</a></li>
+                  ))}
+                </ul>
+              </div>
+            </details>
+          ))}
+        </div>
       </div>
     </section>
   )

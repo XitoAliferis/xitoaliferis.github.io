@@ -8,23 +8,22 @@
 - Offer: A concise introduction with inspectable contributions, dates, papers, working code and a downloadable CV
 - Audience: Prospective academic supervisors, visiting-research hosts and technical hiring teams
 - Primary user action: Inspect one piece of evidence about his work or open his CV
-- Deliverable: Production Next.js homepage and static export for the existing GitHub Pages site
-- Style direction: A personal Great Lakes atlas on warm paper, navy type and freshwater blue. Precise geographic forms, compact sans-serif prose, bookish serif headings and ruled captions.
+- Deliverable: Local Next.js homepage revision, reviewed from the static export on a feature branch
+- Style direction: A personal Great Lakes atlas on warm paper, navy type and freshwater blue. Use the original Georgia display type, italic wordmark, Helvetica Neue body text and the original project metadata face. Match the supplied screenshots.
 - Tonal key: Light warm paper, blue ink and lake water, with a restrained soft sea-green paper feature
-- Icon policy: Only geographic points, disclosure indicators or functional navigation aids
-- Proof assets: Verified Natural Earth Great Lakes image and campus coordinates, attributed Davis Centre photograph, actual paper cover, working source files, real courses, publications, award records and CV
+- Icon policy: Geographic points, university shields, disclosure indicators and functional navigation aids
+- Proof assets: Verified Natural Earth Great Lakes image and campus coordinates, attributed Davis Centre and Amit Chakma Engineering Building photographs, Western and Waterloo shields, actual paper cover, working source files, real courses, publications, award records and CV
 - Motion intensity: Only deliberate interactions. Zero ambient movement. Show text and links immediately.
 
 ### Composition contract
 
-- Use the user's eleven saved details. The map is the dominant visual, with an editorial nameplate, legible university names and selectable London and Waterloo notes. Preserve the actual projection and relative positions. Use a small genuine Davis Centre photograph and a relevant profile note together in the campus caption. Credit all photographic assets and their licences. Give the name, current thesis-based MMath, natural language processing interest, Western degree and latest award enough prominence to scan.
-- Provide a small personal links column, including email, CV, GitHub and LinkedIn. Keep the navigation short and the existing hash destinations usable. Use the same shell, ink, plain links, margins and horizontal rules throughout the site, with enough space between sections. Compose for 320px as deliberately as for 1280px. Every interactive object also has a reachable, plainly labelled text control.
-- Pin one actual work sample after the map. A brief excerpt of what he tested accompanies the real first-page image with a paper link, code and raw outputs. The currently highlighted paper comes from the central course research record. A new selected project can replace the sample without changing the hero. In the lower record, credit the author and describe what the evidence supports.
-- Combine education, research, industry and teaching in a proportional dated timeline. Include the Miami transfer, both Canadian universities and the six positions. Pick a period to read its exact dates and contribution. A phone layout stacks the years and keeps the periods selectable. Preserve complete degree/role descriptions, course subjects and presentation summaries. Each course's Project link targets the paper in Papers and presentations.
-- Projects and evidence opens with the selected Working languages matrix and direct sources at each intersection. Keep code, talk and CV evidence distinct, including group vs individual contributions. Preserve the full searchable or browsable existing projects list with every original external link. Include the seven documented intersections under five technical languages. Use everyday labels with no proficiency scores.
-- Keep all papers, manuscripts, reports and talks in one section. Retain links, full titles, statuses and outcomes. Put the thesis proposal in its own lower section with proposed aims distinguished from completed work. Keep the existing community model experiments in general terms. Include Robin Cohen as the sole thesis supervisor and preserve the existing training record. Recognition and support gives amounts, team attribution and public evidence for awards. Public CV metadata, profile links, email and resume PDF remain accurate; never publish private application or transcript files.
-- The website is one durable academic identity, not a particular experiment. No mock gallery controls, decorative chapter numbers, endless skill badges, fabricated events, generic big claims or unrelated animation. No third-party embeds required to view or use the page.
-- Quality gates: build the production export, check normal/keyboard and phone interactions, old anchors, images and PDF sources. Inspect first viewport, timeline, evidence matrix, publications and mobile navigation. Merge the verified branch into main, push and deploy using npm run deploy, then inspect the served Pages site.
+- Restore the original Great Lakes masthead and navigation from the supplied reference. Use the exact thesis-based MMath, NLP and B.E.Sc. with distinction introduction, My CV, Email me, GitHub and LinkedIn. Below it, label the full Cheriton scholarship and CAD $10,000 as “Most recent scholarship” and link “Featured work” to the pinned paper.
+- Keep the original interactive map, its geometry and its editorial campus notes. Use the supplied Waterloo three-lion shield and Western purple-and-white shield beside their city names. Frame just the shields, preserving their interior artwork and exposing the map around them. Show the Davis Centre at Waterloo and the Amit Chakma Engineering Building at Western with source credits. Keep both markers operable on narrow screens.
+- Restore the original pinned paper, including its Fall 2026 caption, short research finding, paper thumbnail, paper, code/data and raw-output links. Use the original serif headings, sans-serif body text, and narrow header throughout.
+- Keep the parallel timeline and its single-click degree and work records. Coursework shows the selected institution and recorded academic term. Offer two or three relevant highlights for long terms with an expandable remainder. List all recorded courses and keep the Waterloo course talk descriptions and project links. Show only confirmed numeric grades of at least 90. Preserve academic-year terms for full-year classes and their actual semester where available. Include no transcript file or identifying student data in the site.
+- Restore the Working languages matrix with its original selectable coloured evidence and full project archive. Keep the original navigation and content order. Display the combined bibliography in descending date order with only the year on each row. Keep the formal talks, provisional thesis, and direct source links.
+- In Recognition and support, feature the Cheriton scholarship, the two NSERC summer awards and the INFORMS team prize. Give the other honours compact rows while retaining details, evidence and known amounts.
+- Verify the local desktop and phone views, term switching, course coverage, grade threshold, paper ordering, project controls, map credits, media, and hash targets. Serve the revision from the local feature branch.
 
 ### Filled generation prompt
 
@@ -35,11 +34,11 @@ Create one high-concept page for Xristopher Aliferis’s professional and academ
 - Offer: A concise introduction with inspectable contributions, dates, papers, working code and a downloadable CV
 - Audience: Prospective academic supervisors, visiting-research hosts and technical hiring teams
 - Primary user action: Inspect one piece of evidence about his work or open his CV
-- Deliverable: Production Next.js homepage and static export for the existing GitHub Pages site
-- Style direction: A personal Great Lakes atlas on warm paper, navy type and freshwater blue. Precise geographic forms, compact sans-serif prose, bookish serif headings and ruled captions.
+- Deliverable: Local Next.js homepage revision, reviewed from the static export on a feature branch
+- Style direction: A personal Great Lakes atlas on warm paper, navy type and freshwater blue. Use the original Georgia display type, italic wordmark, Helvetica Neue body text and the original project metadata face. Match the supplied screenshots.
 - Tonal key: Light warm paper, blue ink and lake water, with a restrained soft sea-green paper feature
-- Icon policy: Only geographic points, disclosure indicators or functional navigation aids
-- Proof assets: Verified Natural Earth Great Lakes image and campus coordinates, attributed Davis Centre photograph, actual paper cover, working source files, real courses, publications, award records and CV
+- Icon policy: Geographic points, university shields, disclosure indicators and functional navigation aids
+- Proof assets: Verified Natural Earth Great Lakes image and campus coordinates, attributed Davis Centre and Amit Chakma Engineering Building photographs, Western and Waterloo shields, actual paper cover, working source files, real courses, publications, award records and CV
 - Motion intensity: Only deliberate interactions. Zero ambient movement. Show text and links immediately.
 
 ## Objective
@@ -158,7 +157,7 @@ Do not output this planning.
 - Do not allow text, labels, or interface elements to overlap, collide, or sit on top of one another.
 
 ## Output
-Return only the final Production Next.js homepage and static export for the existing GitHub Pages site.
+Return only the final Local Next.js homepage revision, reviewed from the static export on a feature branch.
 
 If the deliverable is code:
 - Output a complete production-ready file or component.

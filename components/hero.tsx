@@ -48,11 +48,12 @@ export function Hero() {
           </nav>
           <div className={styles.highlights}>
             <p>
-              <a href="#awards">2027 David R. Cheriton Graduate Scholarship in Computer Science</a> · CAD
+              Most recent scholarship:{" "}
+              <a href="#cheriton-scholarship">2027 David R. Cheriton Graduate Scholarship in Computer Science</a> · CAD
               $10,000
             </p>
             <p className={styles.featureLink}>
-              Featured <a href="#featured-work">{featuredWork.title}</a>
+              Featured work <a href="#featured-work">{featuredWork.title}</a>
             </p>
           </div>
         </header>
@@ -83,7 +84,35 @@ export function Hero() {
                   >
                     <span className={styles.dot} aria-hidden="true" />
                     <span className={styles.place}>
-                      <strong>{campusRecords[key].city}</strong>
+                      <strong>
+                        {key === "london" ? (
+                          <svg
+                            className={styles.shield}
+                            viewBox="148 96 159 198"
+                            width="159"
+                            height="198"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <defs>
+                              <clipPath id="western-shield-outline">
+                                <path d="M149.5 108.5 Q227.5 87 305.5 108.5 V188 C305.5 237 274 274 227.5 292.8 C181 274 149.5 237 149.5 188 Z" />
+                              </clipPath>
+                            </defs>
+                            <image href="/atlas/western-shield.png" width="447" height="447" clipPath="url(#western-shield-outline)" />
+                          </svg>
+                        ) : (
+                          <Image
+                            src="/atlas/waterloo-shield.png"
+                            width={250}
+                            height={327}
+                            alt=""
+                            unoptimized
+                            className={styles.shield}
+                          />
+                        )}
+                        {campusRecords[key].city}
+                      </strong>
                       <span>{campusRecords[key].university}</span>
                     </span>
                   </button>
@@ -101,6 +130,13 @@ export function Hero() {
               <a href={selected.href}>
                 {selected.linkLabel} <span aria-hidden="true">↗</span>
               </a>
+              {campus === "london" && (
+                <div className={styles.degree}>
+                  <p>Western University</p>
+                  <strong>Bachelor of Engineering Science</strong>
+                  <span>Software Engineering, with distinction</span>
+                </div>
+              )}
             </div>
             {campus === "waterloo" ? (
               <figure className={styles.photo}>
@@ -121,11 +157,19 @@ export function Hero() {
                 </figcaption>
               </figure>
             ) : (
-              <div className={styles.degree}>
-                <p>Western University</p>
-                <strong>Bachelor of Engineering Science</strong>
-                <span>Software Engineering, with distinction</span>
-              </div>
+              <figure className={styles.photo}>
+                <Image
+                  src="/atlas/amit-chakma-engineering-building.jpg"
+                  width={700}
+                  height={361}
+                  unoptimized
+                  alt="The glass corner of the Amit Chakma Engineering Building overlooking Western Road at dusk."
+                />
+                <figcaption>
+                  Amit Chakma Engineering Building ·{" "}
+                  <a href="https://news.westernu.ca/2018/10/new-3c-opens-friday/">Western News</a>
+                </figcaption>
+              </figure>
             )}
           </div>
         </div>
