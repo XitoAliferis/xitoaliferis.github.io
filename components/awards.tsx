@@ -28,8 +28,7 @@ const researchFunding = [
 ]
 
 const competition = {
-  title: "First place, RAS Problem Solving Competition",
-  organization: "INFORMS Railway Applications Section",
+  title: "First place, INFORMS Railway Applications Section Problem Solving Competition",
   year: "Oct 2025",
   value: "CAD $2,800 (team)",
   description: "Awarded jointly to Farzan Heidari, Tangjian Wei and me for our work on railway predictive maintenance.",
@@ -96,6 +95,19 @@ export function Awards() {
           </div>
           <strong>{featured.amount}</strong>
         </div>
+        <div className="award-record">
+          <span className="citation-date">{competition.year}</span>
+          <div>
+            <h3>{competition.title}</h3>
+            <p>{competition.description}</p>
+            <ul className="link-line">
+              {competition.links.map((link) => (
+                <li key={link.href}><a href={link.href}>{link.label}</a></li>
+              ))}
+            </ul>
+          </div>
+          <strong>{competition.value}</strong>
+        </div>
         {researchFunding.map((award) => (
           <div className="award-record" key={award.year}>
             <span className="citation-date">{award.year}</span>
@@ -107,20 +119,6 @@ export function Awards() {
             <strong>{award.total} total</strong>
           </div>
         ))}
-        <div className="award-record">
-          <span className="citation-date">{competition.year}</span>
-          <div>
-            <h3>{competition.title}</h3>
-            <p className="issuer">{competition.organization}</p>
-            <p>{competition.description}</p>
-            <ul className="link-line">
-              {competition.links.map((link) => (
-                <li key={link.href}><a href={link.href}>{link.label}</a></li>
-              ))}
-            </ul>
-          </div>
-          <strong>{competition.value}</strong>
-        </div>
         <h3 className="subheading honours-heading">Other honours</h3>
         <div className="honours-list">
           {additional.map((award) => (

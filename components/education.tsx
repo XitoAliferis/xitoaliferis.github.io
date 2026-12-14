@@ -1,4 +1,3 @@
-import { Coursework } from "@/components/coursework"
 import { StudyWorkTimeline } from "@/components/experience"
 
 export function Education() {
@@ -9,7 +8,6 @@ export function Education() {
           Study and work
         </h2>
         <StudyWorkTimeline asOfYear={new Date().getUTCFullYear()} />
-        <Coursework />
       </div>
     </section>
   )

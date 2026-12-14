@@ -1,12 +1,14 @@
-import { courseProjects } from "@/lib/course-projects"
+import { courseProjects, preferenceExpiry, workedExamples } from "@/lib/course-projects"
 
 type Paper = {
   id?: string
   title: string
+  shortTitle: string
   date: { year: number; month?: number }
   authors: string
-  status?: string
-  detail?: string
+  status: string
+  finding?: string
+  methods?: string
   sources?: { href: string; label: string }[]
 }
 
@@ -14,34 +16,45 @@ const papers: Paper[] = [
   ...courseProjects.map((project) => ({
     id: project.id,
     title: project.title,
+    shortTitle: project.shortTitle,
     date: project.paperDate,
-    authors: "Xristopher Aliferis · Course paper",
-    detail: `${project.description} ${project.finding}`,
+    authors: "Xristopher Aliferis",
+    status: "Course paper",
+    finding: project.finding,
+    methods: project.description,
     sources: [
       { href: project.links.manuscript, label: "Paper (PDF)" },
       { href: project.links.github, label: project.links.repositoryLabel },
-      project.links.supplement,
+      project.id === preferenceExpiry.id
+        ? { href: preferenceExpiry.links.reproduction, label: "Reproduce results" }
+        : project.links.supplement,
     ],
   })),
   {
     title: "Advancing a graph-aware social transformer for online networks: ablation studies and user preferences under changing landscapes",
+    shortTitle: "Modelling online communities with text and graphs",
     status: "In preparation for the Canadian AI conference",
     date: { year: 2026 },
     authors: "X. Aliferis and R. Cohen",
-    detail: "I combined BERT text embeddings with Node2Vec graph embeddings as a baseline and repeated the evaluations across five random seeds with the pretrained graph model held fixed.",
+    finding: "I built a baseline that combines BERT text embeddings with Node2Vec graph embeddings.",
+    methods: "I repeated the downstream evaluations across five random seeds while holding the pretrained graph model fixed.",
   },
   {
     title: "LLMs for Dramaturgy in Live Performances: Cautions about Bias, Misalignment and Marginalization",
-    status: "Under review at CLIP 2027 (Creative AI for Live Interactive Performances), an AAAI-27 workshop",
+    shortTitle: "Language models in live performance",
+    status: "Under review at CLIP 2027, an AAAI-27 workshop",
     date: { year: 2026 },
     authors: "R. Cohen, L. Kopp, A. Kates, R. Cao, and X. Aliferis",
   },
   {
     title: "Data Processing and Model Benchmarking for Predictive Maintenance",
+    shortTitle: "Predicting railway wheel maintenance",
     status: "Unpublished internal technical report",
     date: { year: 2025 },
     authors: "X. Aliferis, Y. Tang, F. Heidari, and T. Wei",
-    detail: "At Western, we combined wheel measurements, detector readings, and mileage records into a time-ordered dataset. We tested how well models trained on earlier observations predicted later maintenance outcomes.",
+    finding: "We tested whether models trained on earlier wheel measurements could predict later maintenance.",
+    methods: "I grouped about four million readings by wheel installation so a replacement wheel started a fresh history. We combined these histories with detector and mileage records, then evaluated predictions on later observations.",
+    sources: [{ href: "#talks-railway", label: "Talk and webinar" }],
   },
 ]
 
@@ -68,6 +81,44 @@ const presentations = [
   },
 ]
 
+// Full-history pass rates from Table 1 and section 4 of the preference-expiry paper.
+const passRates = [
+  { name: "Year-blind rule", original: 100, yearOnly: 0 },
+  { name: "Qwen3-4B", original: 70, yearOnly: 56 },
+  { name: "Qwen3-8B", original: 92.1, yearOnly: 80.5 },
+]
+
+function DeadlineResults() {
+  return (
+    <figure className="deadline-results">
+      <table>
+        <caption>Conversations with all 12 answers correct</caption>
+        <thead>
+          <tr>
+            <th scope="col"><span className="sr-only">Rule or model</span></th>
+            <th scope="col">Original</th>
+            <th scope="col">Year changed</th>
+          </tr>
+        </thead>
+        <tbody>
+          {passRates.map(({ name, original, yearOnly }) => (
+            <tr key={name}>
+              <th scope="row">{name}</th>
+              {[original, yearOnly].map((rate, index) => (
+                <td key={index}>
+                  {rate}%
+                  <span aria-hidden="true"><i style={{ width: `${rate}%` }} /></span>
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <figcaption>Both models used thinking mode. Rates average three runs.</figcaption>
+    </figure>
+  )
+}
+
 export function Publications() {
   return (
     <section id="publications" className="chapter" aria-labelledby="papers-title">
@@ -75,16 +126,15 @@ export function Publications() {
         <h2 className="chapter-title" id="papers-title">
           Papers and presentations
         </h2>
-        <h3 className="subheading">Papers and reports</h3>
+        <h3 className="sr-only">Papers and reports</h3>
         <div className="bibliography">
           {chronologicalPapers.map((paper) => (
             <article key={paper.title} id={paper.id} className="citation" tabIndex={paper.id ? -1 : undefined}>
               <p className="citation-date">{paper.date.year}</p>
-              <div>
-                <h4>{paper.title}</h4>
-                <p className="authors">{paper.authors}</p>
-                {paper.status && <p className="paper-status">{paper.status}</p>}
-                {paper.detail && <p className="study-text">{paper.detail}</p>}
+              <div className="paper-entry">
+                <h4>{paper.shortTitle}</h4>
+                <p className="authors">{paper.authors} · {paper.status}</p>
+                {paper.finding && <p className="study-text">{paper.finding}</p>}
                 {paper.sources && (
                   <ul className="link-line" aria-label={`Sources for ${paper.title}`}>
                     {paper.sources.map((source) => (
@@ -92,7 +142,24 @@ export function Publications() {
                     ))}
                   </ul>
                 )}
+                <details className="citation-details">
+                  <summary>{paper.methods ? "Full citation and methods" : "Full citation"}</summary>
+                  <p>{paper.authors} ({paper.date.year}). <cite>{paper.title}</cite>. {paper.status}.</p>
+                  {paper.methods && <p>{paper.methods}</p>}
+                </details>
               </div>
+              {paper.id === preferenceExpiry.id && <DeadlineResults />}
+              {paper.id === workedExamples.id && (
+                <a className="study-preview" href={workedExamples.links.supplement.href}>
+                  <img
+                    src="/work/subreddit-examples.jpg"
+                    loading="lazy"
+                    width="1120"
+                    height="630"
+                    alt="Watch the study walkthrough showing three examples from AskCulinary and Cooking"
+                  />
+                </a>
+              )}
             </article>
           ))}
         </div>

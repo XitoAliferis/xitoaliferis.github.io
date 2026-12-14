@@ -1,31 +1,44 @@
 "use client"
 
-import { useSyncExternalStore, type CSSProperties } from "react"
+import { useEffect, useState, type CSSProperties } from "react"
+import { Coursework } from "@/components/coursework"
+import type { SchoolId } from "@/lib/coursework"
 import { monthIndex, periodDates, studyWorkPeriods, timelineLanes } from "@/lib/study-work"
 import styles from "./study-work.module.css"
 
 const firstYear = Math.min(...studyWorkPeriods.map(({ start }) => start[0]))
 const firstMonth = monthIndex([firstYear, 1])
 
-function subscribeToHashChange(onChange: () => void) {
-  window.addEventListener("hashchange", onChange)
-  return () => window.removeEventListener("hashchange", onChange)
-}
-
-const getHash = () => window.location.hash
-const getServerHash = () => null
+const defaultPeriod = studyWorkPeriods.find((period) => period.id === "waterloo")!
 
 export function StudyWorkTimeline({ asOfYear }: { asOfYear: number }) {
   const lastYear = Math.max(asOfYear, ...studyWorkPeriods.map(({ start, end }) => (end ?? start)[0]))
   const years = Array.from({ length: lastYear - firstYear + 1 }, (_, i) => firstYear + i)
   const chartMonths = years.length * 12
-  const hash = useSyncExternalStore(subscribeToHashChange, getHash, getServerHash)
-  const current = studyWorkPeriods.find((period) => hash === `#record-${period.id}`)?.id ?? "waterloo"
+  const [selection, setSelection] = useState<string | null>(null)
+  const current = studyWorkPeriods.find((period) => period.id === selection) ?? defaultPeriod
+
+  useEffect(() => {
+    const sync = () => setSelection(window.location.hash.replace(/^#record-/, ""))
+    sync()
+    window.addEventListener("hashchange", sync)
+    window.addEventListener("popstate", sync)
+    return () => {
+      window.removeEventListener("hashchange", sync)
+      window.removeEventListener("popstate", sync)
+    }
+  }, [])
+
+  function selectSchool(id: SchoolId) {
+    // Keep the course selector in view while also updating the degree and browser history.
+    window.history.pushState(null, "", `#record-${id}`)
+    setSelection(id)
+  }
 
   return (
     <>
       <p id="timeline-instructions" className={styles.instructions}>
-        Select a period to read about my work or studies.
+        Select a degree or role for details.
       </p>
       <div
         className={styles.plot}
@@ -49,9 +62,11 @@ export function StudyWorkTimeline({ asOfYear }: { asOfYear: number }) {
               <div className={styles.track}>
                 {studyWorkPeriods
                   .filter((period) => period.lane === lane)
-                  .map((period) => {
+                  .map((period, index, periods) => {
                     const start = monthIndex(period.start) - firstMonth
                     const finish = period.end ? monthIndex(period.end) + 1 - firstMonth : chartMonths
+                    const next = periods[index + 1]
+                    const adjacent = next && finish === monthIndex(next.start) - firstMonth
                     return (
                       <a
                         key={period.id}
@@ -59,8 +74,9 @@ export function StudyWorkTimeline({ asOfYear }: { asOfYear: number }) {
                         className={styles.interval}
                         data-at-end={finish === chartMonths || undefined}
                         data-ongoing={!period.end || undefined}
+                        data-adjacent={adjacent || undefined}
                         aria-label={`${period.label}, ${period.title}, ${periodDates(period)}`}
-                        aria-current={hash !== null && period.id === current ? "location" : undefined}
+                        aria-current={selection !== null && period === current ? "location" : undefined}
                         style={
                           {
                             "--start": `${(100 * start) / chartMonths}%`,
@@ -68,7 +84,14 @@ export function StudyWorkTimeline({ asOfYear }: { asOfYear: number }) {
                           } as CSSProperties
                         }
                       >
-                        <span className={styles.intervalLabel}>{period.label}</span>
+                        <span className={styles.intervalLabel}>
+                          {period.compactLabel ? (
+                            <>
+                              <span className={styles.longLabel}>{period.label}</span>
+                              <span className={styles.compactLabel}>{period.compactLabel}</span>
+                            </>
+                          ) : period.label}
+                        </span>
                         <span className={styles.bar} aria-hidden="true" />
                       </a>
                     )
@@ -78,13 +101,13 @@ export function StudyWorkTimeline({ asOfYear }: { asOfYear: number }) {
           ))}
         </div>
       </div>
-      <div className={styles.records}>
+      <div className={styles.records} data-ready={selection !== null || undefined}>
         {studyWorkPeriods.map((period) => (
           <article
             key={period.id}
             id={`record-${period.id}`}
             className={styles.record}
-            data-default={period.id === "waterloo" || undefined}
+            data-current={period === current || undefined}
             aria-labelledby={`period-${period.id}`}
             tabIndex={-1}
           >
@@ -95,10 +118,12 @@ export function StudyWorkTimeline({ asOfYear }: { asOfYear: number }) {
               {period.details.map((detail) => (
                 <p key={detail}>{detail}</p>
               ))}
+              {period.link && <a href={period.link.href}>{period.link.label}</a>}
             </div>
           </article>
         ))}
       </div>
+      <Coursework schoolId={current.school} onSchoolChange={selectSchool} />
     </>
   )
 }

@@ -1,15 +1,15 @@
 const aims = [
   {
-    title: "Explaining local rules",
-    description: "I’d find subreddits that share participants but have different rules. On held-out comments, I’d compare a model’s judgments with human annotations as I add the local rules, then examples from both communities. Does the explanation cite and apply the right rule?",
+    title: "Which preference still applies?",
+    description: "I plan to compare three ways of keeping track of requests. A model could reread the conversation, retrieve relevant messages or keep temporary requests with expiry dates. The test is whether it can switch back to a standing preference on time.",
   },
   {
-    title: "Remembering a change of mind",
-    description: "I’d test whether a model can follow a temporary request and return to a lasting preference when it expires. I’d compare reading the whole conversation, retrieving earlier messages, and storing dated requests separately. Each test would use only messages available by that date.",
+    title: "Why does a reply break the rules in only one community?",
+    description: "Two subreddits can share readers and have different rules. I want to test whether showing a model examples of those differences helps it identify the rule that applies and explain its decision.",
   },
   {
-    title: "Learning from examples",
-    description: "In two sessions, participants would use rules alone or rules with examples, then judge new comments unaided by examples. I’d compare accuracy, confidence and willingness to participate. Diaries and interviews would help me decide which changes in preference to test.",
+    title: "Do examples help on the next reply?",
+    description: "In a two-session study, participants would try rules with and without examples, then judge new replies using the rules alone. I’m interested in how their accuracy, confidence and willingness to post change. Diaries and interviews could reveal when they want a different kind of explanation.",
   },
 ]
 
@@ -23,9 +23,9 @@ export function Research() {
             AI for Safer Online Communities as User Needs Change Over Time
           </h2>
           <p>
-            The same reply can be welcome in one community and break a rule in another. I’m interested
-            in whether a language model can explain that difference and remember how a particular
-            reader wants it explained.
+            In my <a href="#preference-expiry">deadline study</a>, the model could see the original preference and the temporary request.
+            What happens when a request is buried in months of conversation? Can the model find it,
+            tell whether it still applies and explain a community’s rules the way the reader prefers?
           </p>
         </div>
         <div className="thesis-notes">

@@ -104,9 +104,24 @@
   line-height: 1.15;
 }
 
+.compactLabel {
+  display: none;
+}
+
 .interval[data-at-end] .intervalLabel {
   left: auto;
   right: 0;
+}
+
+/* Keep consecutive appointments legible even when both span just one term. */
+.interval[data-adjacent] .intervalLabel {
+  top: 42px;
+  left: auto;
+  right: 0;
+}
+
+.interval[data-adjacent] .bar {
+  width: calc(100% - 2px);
 }
 
 .bar {
@@ -137,14 +152,23 @@
   background: currentColor;
 }
 
+.interval[data-adjacent][aria-current="location"]::after {
+  top: 22px;
+}
+
 .interval:focus-visible {
   outline: 2px solid #255794;
   outline-offset: 2px;
 }
 
+.records {
+  display: grid;
+  align-items: start;
+}
+
 .record {
-  /* Native fragment selection works before hydration and with scripts disabled. */
-  display: none;
+  grid-area: 1 / 1;
+  display: grid;
   grid-template-columns: minmax(8rem, 0.55fr) minmax(0, 2.4fr);
   align-items: baseline;
   gap: 1.5rem;
@@ -153,13 +177,17 @@
   scroll-margin-block-start: min(40vh, 20rem);
 }
 
-.record[data-default],
-.record:target {
-  display: grid;
-}
-
-.records:has(.record:target) .record[data-default]:not(:target) {
-  display: none;
+@media screen {
+  /* Native links can scroll to every record, including before hydration. */
+  .records[data-ready] .record:not([data-current]),
+  .records:not([data-ready]) .record:not([data-current], :target),
+  .records:not([data-ready]):has(.record:target) .record[data-current]:not(:target) {
+    visibility: hidden;
+    overflow: hidden;
+    height: 0;
+    padding: 0;
+    border: 0;
+  }
 }
 
 .record h3 {
@@ -190,10 +218,37 @@
   font-variant-numeric: tabular-nums;
 }
 
+.record a {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 550;
+}
+
+@media (max-width: 960px) {
+  .longLabel {
+    display: none;
+  }
+
+  .compactLabel {
+    display: inline;
+  }
+}
+
+@media (min-width: 721px) and (max-width: 960px) {
+  .lane[data-lane="Industry"] .longLabel {
+    display: inline;
+  }
+
+  .lane[data-lane="Industry"] .compactLabel {
+    display: none;
+  }
+}
+
 @media (max-width: 720px) {
   .plot {
     --head-height: 35px;
-    --track-height: clamp(340px, 80vw, 430px);
+    --track-height: max(calc(75px * var(--year-count)), 80vw);
     display: grid;
     grid-template-columns: 37px minmax(0, 1fr);
   }
@@ -268,7 +323,19 @@
     transform: translateY(-50%);
   }
 
+  .interval[data-adjacent]::before {
+    top: 100%;
+    transform: translateY(-100%);
+  }
+
+  .interval[data-adjacent] + .interval::before {
+    top: 0;
+    height: max(100%, 28px);
+    transform: none;
+  }
+
   .intervalLabel,
+  .interval[data-adjacent] .intervalLabel,
   .interval[data-at-end] .intervalLabel {
     left: 11px;
     right: auto;
@@ -279,18 +346,27 @@
     letter-spacing: -0.028em;
   }
 
-  .bar {
+  .compactLabel {
+    white-space: pre-line;
+  }
+
+  .bar, .interval[data-adjacent] .bar {
     left: 2px;
     top: 0;
     width: 5px;
     height: 100%;
   }
 
+  .interval[data-adjacent] .bar {
+    height: calc(100% - 2px);
+  }
+
   .interval[data-ongoing] .bar {
     clip-path: polygon(0 0, 100% 0, 100% calc(100% - 5px), 50% 100%, 0 calc(100% - 5px));
   }
 
-  .interval[aria-current="location"]::after {
+  .interval[aria-current="location"]::after,
+  .interval[data-adjacent][aria-current="location"]::after {
     top: 0;
     bottom: 0;
     left: 8px;
@@ -312,9 +388,11 @@
 }
 
 @media print {
-  .records .record,
-  .records:has(.record:target) .record[data-default]:not(:target) {
-    display: grid;
+  .records {
+    display: block;
+  }
+
+  .record {
     break-inside: avoid;
   }
 }

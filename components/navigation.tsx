@@ -3,9 +3,9 @@
 import { useRef } from "react"
 
 const sections = [
-  ["#education", "Study & work"],
+  ["#publications", "Research"],
   ["#projects", "Projects"],
-  ["#publications", "Papers & talks"],
+  ["#education", "Experience"],
   ["#research-proposal", "Thesis"],
   ["#awards", "Awards"],
 ]
@@ -28,7 +28,7 @@ export function Navigation() {
           X. Aliferis
         </a>
         <div className="wide-nav">{links}</div>
-        <a className="cv-link" href="/Xristopher_Aliferis_Resume.pdf">
+        <a className="cv-link" href="/Xristopher_Aliferis_Resume.pdf" aria-label="CV (PDF)" onClick={closeMenu}>
           CV <span aria-hidden="true">↗</span>
         </a>
         <details

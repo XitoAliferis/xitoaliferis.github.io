@@ -1,49 +1,101 @@
 .courses {
-  margin-top: clamp(2rem, 4.7vw, 4rem);
   color: var(--foreground);
-}
-
-.heading {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.8rem 1.5rem;
-  padding-bottom: 0.9rem;
   border-bottom: 1px solid var(--rule);
 }
 
-.heading h3 {
-  margin: 0;
-  font: 500 clamp(1.55rem, 2.6vw, 2.1rem)/1.12 var(--serif);
-  letter-spacing: -0.025em;
+.courses > summary {
+  display: grid;
+  grid-template-columns: 1fr auto 1rem;
+  align-items: center;
+  gap: 0.2rem 1.35rem;
+  list-style: none;
+  padding-block: 0.95rem;
+  color: var(--signal);
+  font: 400 1.35rem/1.25 var(--serif);
+}
+
+.overview {
+  color: var(--paper-dim);
+  font: 400 0.88rem/1.4 var(--font-interface);
+}
+
+.courses > summary::-webkit-details-marker,
+.additional > summary::-webkit-details-marker { display: none; }
+
+.courses:not([open]) .current,
+.courses[open] .overview,
+.additional:not([open]) .less,
+.additional[open] .more {
+  display: none;
+}
+
+.courses > summary::after {
+  content: "+";
+  grid-column: 3;
+  text-align: center;
+  font: 400 1.2rem/1 var(--font-interface);
+}
+
+.courses[open] > summary::after { content: "−"; }
+
+.courses > summary:hover > span:first-child,
+.additional > summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.courses[open] > summary {
+  padding-bottom: 0.35rem;
+  color: var(--foreground);
 }
 
 .controls {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 0.6rem 1.1rem;
+  gap: 0 2rem;
+  border-bottom: 1px solid var(--rule);
 }
 
-.controls > div {
-  display: grid;
-  gap: 0.15rem;
-  font-size: 0.78rem;
+.schools,
+.semesters {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.25rem;
+  min-width: 0;
+}
+
+.semesters,
+.singleTerm {
+  font-size: 0.9rem;
   color: var(--paper-dim);
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
 }
 
-.controls select {
-  color: var(--foreground);
-  background-color: #fcfaf3;
-  padding: 0.36rem 0.35rem;
-  font: 550 0.92rem/1.3 var(--font-interface);
-  border: 1px solid var(--rule-strong);
-  border-radius: 2px;
+.controls label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
 }
 
-.controls select:focus-visible {
-  outline: 2px solid var(--signal);
-  outline-offset: 2px;
+.controls label:hover,
+.controls input:checked + span {
+  color: var(--signal);
+  text-decoration: underline;
+  text-underline-offset: 0.38em;
+}
+
+.controls input:checked + span {
+  font-weight: 600;
+  text-decoration-thickness: 2px;
+}
+
+.controls input:focus-visible + span {
+  outline: 3px solid #ad471e;
+  outline-offset: 4px;
 }
 
 .list {
@@ -54,7 +106,7 @@
 
 .list li {
   display: grid;
-  grid-template-columns: minmax(6.8rem, 0.4fr) minmax(0, 2.1fr) auto;
+  grid-template-columns: clamp(8.3rem, 16%, 11rem) minmax(0, 1fr) auto;
   align-items: baseline;
   gap: 0.4rem 1rem;
   padding-block: 0.85rem;
@@ -106,25 +158,60 @@
   cursor: pointer;
 }
 
-.additional[open] > summary {
-  padding-bottom: 0.3rem;
+.additional > summary {
+  list-style: none;
+  min-height: 44px;
 }
+
+.additional > summary::before { content: "+ "; }
+.additional[open] > summary::before { content: "− "; }
 
 .staticTerm {
   color: var(--paper-dim);
 }
 
 @media (scripting: none) {
-  .controls { display: none; }
+  .controls, .current { display: none; }
+}
+
+@media (max-width: 1120px) {
+  .semesters:has(label:nth-of-type(3)) {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .semesters:has(label:nth-of-type(3)) {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: 0.5rem;
+  }
 }
 
 @media (max-width: 600px) {
-  .heading { align-items: flex-start; }
-  .controls { gap: 0.6rem; }
+  .courses > summary {
+    grid-template-columns: 1fr 1rem;
+    column-gap: 0.5rem;
+  }
+  .overview { grid-column: 1; font-size: 0.85rem; }
+  .courses > summary::after { grid-area: 1 / 2 / 3; }
+  .controls { column-gap: 0.6rem; }
+  .schools { font-size: 0.95rem; column-gap: 1rem; }
+  .singleTerm { font-size: 0.85rem; }
+  .semesters {
+    width: 100%;
+    border-top: 1px solid var(--rule);
+    font-size: 0.86rem;
+  }
   .list li { grid-template-columns: minmax(0, 1fr) auto; gap: 0.12rem 0.55rem; }
   .code { grid-row: 1; grid-column: 1; }
   .grade { grid-row: 1; grid-column: 2; }
   .subject { grid-row: 2; grid-column: 1 / -1; }
+}
+
+@media (max-width: 384px) {
+  .semesters:has(label:nth-of-type(3)) { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media print {

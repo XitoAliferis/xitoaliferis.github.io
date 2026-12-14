@@ -18,9 +18,9 @@ export default function Home() {
       <main id="main" tabIndex={-1}>
         <Hero />
         <FeaturedWork />
-        <Education />
-        <Projects />
         <Publications />
+        <Projects />
+        <Education />
         <Research />
         <Awards />
       </main>

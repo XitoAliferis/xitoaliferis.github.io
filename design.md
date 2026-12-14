@@ -4,41 +4,48 @@
 
 ### Resolved inputs
 
-- Topic: Xristopher Aliferis’s professional and academic CV, centred on his Waterloo computer science MMath and Western engineering background
+- Topic: Xristopher Aliferis’s Great Lakes portfolio for NLP research and engineering, centred on his Waterloo MMath and Western engineering background
 - Offer: A concise introduction with inspectable contributions, dates, papers, working code and a downloadable CV
 - Audience: Prospective academic supervisors, visiting-research hosts and technical hiring teams
 - Primary user action: Inspect one piece of evidence about his work or open his CV
-- Deliverable: Local Next.js homepage revision, reviewed from the static export on a feature branch
+- Deliverable: Temporary Next.js portfolio preview served on localhost from the isolated codex/nlp-preview worktree
 - Style direction: A personal Great Lakes atlas on warm paper, navy type and freshwater blue. Use the original Georgia display type, italic wordmark, Helvetica Neue body text and the original project metadata face. Match the supplied screenshots.
 - Tonal key: Light warm paper, blue ink and lake water, with a restrained soft sea-green paper feature
 - Icon policy: Geographic points, university shields, disclosure indicators and functional navigation aids
-- Proof assets: Verified Natural Earth Great Lakes image and campus coordinates, attributed Davis Centre and Amit Chakma Engineering Building photographs, Western and Waterloo shields, actual paper cover, working source files, real courses, publications, award records and CV
+- Proof assets: Verified Natural Earth Great Lakes image and campus coordinates, attributed Davis Centre and Amit Chakma Engineering Building photographs, Western and Waterloo shields, original course PDFs and paper cover, published preference-expiry benchmark results, working source files, real courses, publications, award records and CV
 - Motion intensity: Only deliberate interactions. Zero ambient movement. Show text and links immediately.
 
 ### Composition contract
 
-- Restore the original Great Lakes masthead and navigation from the supplied reference. Use the exact thesis-based MMath, NLP and B.E.Sc. with distinction introduction, My CV, Email me, GitHub and LinkedIn. Below it, label the full Cheriton scholarship and CAD $10,000 as “Most recent scholarship” and link “Featured work” to the pinned paper.
-- Keep the original interactive map, its geometry and its editorial campus notes. Use the supplied Waterloo three-lion shield and Western purple-and-white shield beside their city names. Frame just the shields, preserving their interior artwork and exposing the map around them. Show the Davis Centre at Waterloo and the Amit Chakma Engineering Building at Western with source credits. Keep both markers operable on narrow screens.
-- Restore the original pinned paper, including its Fall 2026 caption, short research finding, paper thumbnail, paper, code/data and raw-output links. Use the original serif headings, sans-serif body text, and narrow header throughout.
-- Keep the parallel timeline and its single-click degree and work records. Coursework shows the selected institution and recorded academic term. Offer two or three relevant highlights for long terms with an expandable remainder. List all recorded courses and keep the Waterloo course talk descriptions and project links. Show only confirmed numeric grades of at least 90. Preserve academic-year terms for full-year classes and their actual semester where available. Include no transcript file or identifying student data in the site.
-- Restore the Working languages matrix with its original selectable coloured evidence and full project archive. Keep the original navigation and content order. Display the combined bibliography in descending date order with only the year on each row. Keep the formal talks, provisional thesis, and direct source links.
-- In Recognition and support, feature the Cheriton scholarship, the two NSERC summer awards and the INFORMS team prize. Give the other honours compact rows while retaining details, evidence and known amounts.
-- Verify the local desktop and phone views, term switching, course coverage, grade threshold, paper ordering, project controls, map credits, media, and hash targets. Serve the revision from the local feature branch.
+- Hero archetype: Asymmetrical editorial masthead above the Great Lakes atlas, with a narrow campus note and a photograph.
+- First-viewport structure: Keep the original type, paper colour, navigation and big name. Pair the Waterloo thesis MMath and Western distinction with a specific, durable NLP question about interpreting instructions. One prominent CV link stays in the header. Keep email, GitHub and LinkedIn close to the bio. Place featured work and the most recent scholarship in one line beneath the bio, giving the paper visual priority. A concrete result in the Waterloo note and a visible link lead to the featured study from the first screen.
+- Primary visual/proof artifact: Retain the interactive map, university shields, both buildings, and credits. Use the pinned first page on the sage feature and present a legible comparison based on the actual published results. Clearly distinguish the year-blind baseline from language model performance.
+- Interaction behavior: The London and Waterloo markers update the note and photo. Link to relevant work, replacing the grading detail in the Waterloo note. Use comfortable mobile links, clear focus and fluid typography. Keep existing fragment targets and meaningful keyboard behavior.
+- Reuse boundary: This single temporary version reuses the Great Lakes site’s original design and verified records. Build and serve it only from the temporary checkout.
+- Reading order: Introduction and map, featured study, Research (papers and presentations), Projects, Experience (study and work, then collapsible coursework), current thesis proposal, Awards, Contact. Keep the matching navigation and direct CV link.
+- Research: Put the two graduate papers first. Use short titles, status, authors, year, plain-language findings and immediately usable evidence links. Keep formal citation and methods in disclosures. Preserve the five papers and reports, talks and poster, and avoid repeating the same text. Serve the two original PDFs directly. Include links to code, data, released outputs and reproduction instructions.
+- Projects: One project collection powers the Working languages matrix and the archive. Put preference expiry first, include both graduate studies and other research in the Research filter, and retain all existing engineering work. Show contribution and source actions right beneath the active row in both layouts, using clear selection cues. Replace the obsolete WeVoteLive demo with its server code.
+- Experience: Keep the interactive four-lane timeline. Use recognizable descriptions of each job, add current graduate research with existing evidence, keep teaching details in the CS 251 record, and make the MoTech scale and contribution legible. Keep degree selection and school/term state consistent. Collapse coursework with a brief summary. Preserve all existing enrolments, school and term selectors, highlights, presentations and project links, the 90% grade threshold and year-long courses.
+- Thesis and recognition: Lead with the open preference retrieval question, then community rules and examples. Give the four headline awards space with INFORMS immediately after Cheriton and quieter amounts. Keep all supporting evidence, the compact remaining honours, and contact information.
+- Campus switching should keep the map, photo and following section stationary. Give London and Waterloo the same responsive layout. Keep Western’s degree details in the bio and timeline and use the map note for the railway work.
+- Keep coursework compact until opened. Show all three school choices and the available semesters directly, with clear selected states and a plain date for a school with a single term. Remember the last term for each school. Keep extra courses expandable.
+- Align dates, honour names and amounts across all four rows, including the UWO scholarship. End with a compact contact line, a readable email link and a way back to the map.
+- Quality: Check responsive layouts and interactions from 320px to desktop, keyboard navigation, internal links, PDF files, grades and source references. Open the completed temporary localhost site for review.
 
 ### Filled generation prompt
 
-Create one high-concept page for Xristopher Aliferis’s professional and academic CV, centred on his Waterloo computer science MMath and Western engineering background.
+Create one high-concept page for Xristopher Aliferis’s Great Lakes portfolio for NLP research and engineering, centred on his Waterloo MMath and Western engineering background.
 
 ## Inputs
-- Topic: Xristopher Aliferis’s professional and academic CV, centred on his Waterloo computer science MMath and Western engineering background
+- Topic: Xristopher Aliferis’s Great Lakes portfolio for NLP research and engineering, centred on his Waterloo MMath and Western engineering background
 - Offer: A concise introduction with inspectable contributions, dates, papers, working code and a downloadable CV
 - Audience: Prospective academic supervisors, visiting-research hosts and technical hiring teams
 - Primary user action: Inspect one piece of evidence about his work or open his CV
-- Deliverable: Local Next.js homepage revision, reviewed from the static export on a feature branch
+- Deliverable: Temporary Next.js portfolio preview served on localhost from the isolated codex/nlp-preview worktree
 - Style direction: A personal Great Lakes atlas on warm paper, navy type and freshwater blue. Use the original Georgia display type, italic wordmark, Helvetica Neue body text and the original project metadata face. Match the supplied screenshots.
 - Tonal key: Light warm paper, blue ink and lake water, with a restrained soft sea-green paper feature
 - Icon policy: Geographic points, university shields, disclosure indicators and functional navigation aids
-- Proof assets: Verified Natural Earth Great Lakes image and campus coordinates, attributed Davis Centre and Amit Chakma Engineering Building photographs, Western and Waterloo shields, actual paper cover, working source files, real courses, publications, award records and CV
+- Proof assets: Verified Natural Earth Great Lakes image and campus coordinates, attributed Davis Centre and Amit Chakma Engineering Building photographs, Western and Waterloo shields, original course PDFs and paper cover, published preference-expiry benchmark results, working source files, real courses, publications, award records and CV
 - Motion intensity: Only deliberate interactions. Zero ambient movement. Show text and links immediately.
 
 ## Objective
@@ -157,7 +164,7 @@ Do not output this planning.
 - Do not allow text, labels, or interface elements to overlap, collide, or sit on top of one another.
 
 ## Output
-Return only the final Local Next.js homepage revision, reviewed from the static export on a feature branch.
+Return only the final Temporary Next.js portfolio preview served on localhost from the isolated codex/nlp-preview worktree.
 
 If the deliverable is code:
 - Output a complete production-ready file or component.

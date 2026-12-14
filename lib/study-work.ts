@@ -1,20 +1,26 @@
+import type { SchoolId } from "./coursework"
+
 export const timelineLanes = ["Education", "Industry", "Research", "Teaching"] as const
 
 type YearMonth = readonly [year: number, month: number]
 export type StudyWorkPeriod = {
   id: string
   lane: (typeof timelineLanes)[number]
+  school: SchoolId
   label: string
+  compactLabel?: string
   title: string
   organization: string
   start: YearMonth
   end?: YearMonth
   details: string[]
+  link?: { href: string; label: string }
 }
 
 export const studyWorkPeriods: StudyWorkPeriod[] = [
   {
     id: "miami",
+    school: "miami",
     lane: "Education",
     label: "Miami",
     title: "University of Miami",
@@ -27,6 +33,7 @@ export const studyWorkPeriods: StudyWorkPeriod[] = [
   },
   {
     id: "western",
+    school: "western",
     lane: "Education",
     label: "Western",
     title: "Western University",
@@ -35,11 +42,11 @@ export const studyWorkPeriods: StudyWorkPeriod[] = [
     end: [2026, 6],
     details: [
       "I graduated with Distinction in Software Engineering (Bachelor of Engineering Science), with a 90.11% average. I made the Dean’s Honor List all four years.",
-      "My courses included artificial intelligence, human–computer interface design, algorithms and data structures, and microprocessors.",
     ],
   },
   {
     id: "waterloo",
+    school: "waterloo",
     lane: "Education",
     label: "Waterloo",
     title: "University of Waterloo",
@@ -52,8 +59,10 @@ export const studyWorkPeriods: StudyWorkPeriod[] = [
   },
   {
     id: "bdo",
+    school: "miami",
     lane: "Industry",
-    label: "BDO Lixar",
+    label: "BDO · NLP",
+    compactLabel: "BDO\nNLP",
     title: "Software Developer Intern",
     organization: "BDO Lixar",
     start: [2022, 6],
@@ -64,8 +73,10 @@ export const studyWorkPeriods: StudyWorkPeriod[] = [
   },
   {
     id: "med-eng",
+    school: "western",
     lane: "Industry",
-    label: "Med-Eng",
+    label: "Med-Eng · C#",
+    compactLabel: "Med-Eng\nC#",
     title: "Software Engineering Intern",
     organization: "Med-Eng",
     start: [2023, 5],
@@ -76,8 +87,10 @@ export const studyWorkPeriods: StudyWorkPeriod[] = [
   },
   {
     id: "1valet",
+    school: "western",
     lane: "Industry",
-    label: "1VALET",
+    label: "1VALET · Alexa",
+    compactLabel: "1VALET\nAlexa",
     title: "Software Developer Intern",
     organization: "1VALET",
     start: [2024, 5],
@@ -88,22 +101,25 @@ export const studyWorkPeriods: StudyWorkPeriod[] = [
   },
   {
     id: "motech",
+    school: "western",
     lane: "Research",
-    label: "MoTech",
+    label: "Railway ML",
     title: "Undergraduate Research Student, Railway Predictive Maintenance",
     organization: "MoTech Group, Western University · Dr. Yili Tang",
     start: [2025, 5],
     end: [2025, 8],
     details: [
-      "I processed about four million wheel-profile detector readings in Python using pandas and NumPy. I grouped readings by wheel installation so each replacement wheel started a new history.",
-      "I combined wheel measurements with impact, truck hunting and mileage records to build monthly features. I benchmarked wheel-failure prediction models, evaluating tree models on records collected after training.",
-      "For the manuscript, I ran TreeSHAP and masked groups of features to test which inputs a five-class XGBoost model relied on. I analysed 344 features across 54,146 validation records.",
+      "I grouped about four million detector readings by wheel installation so each replacement wheel started a new history. I built monthly features in Python and tested failure predictions on later records.",
+      "I used TreeSHAP and masked groups of features to check which of 344 inputs an XGBoost model relied on across 54,146 validation records.",
     ],
+    link: { href: "#talks-railway", label: "Railway webinar and conference talk" },
   },
   {
     id: "vision",
+    school: "western",
     lane: "Research",
-    label: "Vision lab",
+    label: "Neuromorphic vision",
+    compactLabel: "Vision",
     title: "Undergraduate Research Student, Neuromorphic Vision",
     organization: "Western University · Dr. Roy Eagleson",
     start: [2026, 5],
@@ -112,11 +128,29 @@ export const studyWorkPeriods: StudyWorkPeriod[] = [
       "I built a 640-neuron network in fixed-point VHDL to detect motion in eight directions. It passed all 484 controlled simulation trials with stationary inputs and movements of one cell. Logan Hersen and I coauthored the poster.",
       "I checked a separate Kria KV260 FPGA prototype against Python and GHDL reference outputs on 150 traffic frames. In parallel, I used Python, OpenCV and COLMAP to reconstruct a 3D head mesh from photographs taken at different angles.",
     ],
+    link: { href: "#poster-motion", label: "Motion detection poster" },
+  },
+  {
+    id: "nlp",
+    school: "waterloo",
+    lane: "Research",
+    label: "Waterloo NLP",
+    compactLabel: "NLP",
+    title: "Graduate research in natural language processing",
+    organization: "University of Waterloo · Professor Robin Cohen",
+    start: [2026, 9],
+    details: [
+      "I study how language models follow changing instructions. In my first experiment I kept both requests visible and changed only the deadline to test which instruction the model followed.",
+      "For a separate study of online communities, I combined BERT text embeddings with Node2Vec graph embeddings and repeated the evaluations across five random seeds.",
+    ],
+    link: { href: "#preference-expiry", label: "When Does a Preference Expire?" },
   },
   {
     id: "cs251",
+    school: "waterloo",
     lane: "Teaching",
-    label: "CS 251",
+    label: "CS 251 · TA",
+    compactLabel: "CS 251",
     title: "Teaching Assistant, CS 251",
     organization: "David R. Cheriton School of Computer Science, University of Waterloo",
     start: [2026, 9],
