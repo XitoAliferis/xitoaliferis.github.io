@@ -75,8 +75,23 @@ const presentations = [
     id: "talks-railway",
     title: "Data Processing and Model Benchmarking for Predictive Maintenance in Railways: A Modular Pipeline Approach",
     appearances: [
-      { kind: "Webinar", venue: "INFORMS Railway Applications Section, online", date: "Mar 16, 2026", link: { label: "Watch the webinar", href: "https://www.youtube.com/watch?v=JdhN4NuSU6A" } },
-      { kind: "Competition talk", venue: "INFORMS Annual Meeting, Atlanta · X. Aliferis, F. Heidari, and T. Wei", date: "Oct 27, 2025", link: { label: "Conference program", href: "https://connect.informs.org/railway-applications/new-item2/presentations/2025-atlanta" } },
+      {
+        kind: "Webinar",
+        venue: "INFORMS Railway Applications Section, online",
+        date: "Mar 16, 2026",
+        links: [
+          { label: "Watch the webinar", href: "https://www.youtube.com/watch?v=JdhN4NuSU6A" },
+          { label: "Poster and abstract (PDF)", href: "https://higherlogicdownload.s3.amazonaws.com/INFORMS/e52cec4c-eedb-4c3b-a379-8408d89f8fc9/UploadedImages/RAS_Webinars/2026-03-10-32RasWebinar.pdf" },
+        ],
+      },
+      {
+        kind: "Competition talk",
+        venue: "INFORMS Annual Meeting, Atlanta · X. Aliferis, F. Heidari, and T. Wei",
+        date: "Oct 27, 2025",
+        links: [
+          { label: "Conference program", href: "https://connect.informs.org/railway-applications/new-item2/presentations/2025-atlanta" },
+        ],
+      },
     ],
   },
 ]
@@ -174,8 +189,12 @@ export function Publications() {
                     {appearance.kind} · {appearance.date}
                   </p>
                   <p>{appearance.venue}</p>
-                  {"link" in appearance && appearance.link && (
-                    <a href={appearance.link.href}>{appearance.link.label}</a>
+                  {"links" in appearance && (
+                    <div className="link-line">
+                      {appearance.links.map((link) => (
+                        <a key={link.href} href={link.href}>{link.label}</a>
+                      ))}
+                    </div>
                   )}
                 </li>
               ))}
